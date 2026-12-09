@@ -1,6 +1,8 @@
 # nemaya.
 
-An organic streetwear store, built as a portfolio project: a **Medusa v2** commerce backend and a **Next.js 16** storefront in a **Turborepo + pnpm 12** monorepo.
+An organic streetwear store, built as a time-pass project: a **Medusa v2** commerce backend and a **Next.js 16** storefront in a **Turborepo + pnpm 12** monorepo.
+
+NOTE: Stopped work on it bcz busy with startup, substantial work remains, this is just time-pass project
 
 **Payments run in Stripe TEST mode only.** The backend refuses to boot with a live key.
 
