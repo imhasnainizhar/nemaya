@@ -1,0 +1,212 @@
+/* ---------- hover motion shared by every button ---------- */
+.btn,
+.chip,
+.bag-button,
+.menu-toggle,
+.menu__back,
+.newsletter__row button,
+.link-button,
+.swatch-chip,
+.size-chip {
+  transition-property: background-color, color, border-color, transform, box-shadow, opacity;
+  transition-duration: 220ms, 220ms, 220ms, 420ms, 420ms, 220ms;
+  transition-timing-function: ease, ease, ease, var(--ease-out), var(--ease-out), ease;
+}
+
+.btn:not([disabled]):hover,
+.bag-button:hover,
+.newsletter__row button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px -12px rgba(21, 20, 18, 0.45);
+}
+
+.chip:not(:disabled):hover,
+.swatch-chip:hover,
+.size-chip:hover,
+.menu__back:hover {
+  transform: translateY(-1px);
+}
+
+.btn:not([disabled]):active,
+.chip:active,
+.bag-button:active {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+}
+
+/* arrows inside buttons and links nudge forward */
+.btn svg,
+.promo__cta svg,
+.rail__all svg {
+  transition: transform 420ms var(--ease-out);
+}
+
+.btn:not([disabled]):hover svg,
+.promo:hover .promo__cta svg {
+  transform: translateX(4px);
+}
+
+.link-button {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transition: background-size 420ms var(--ease-out);
+}
+
+.link-button:hover {
+  background-position: 100% 100%;
+  background-size: 0 1px;
+}
+
+/* ---------- footer links: underline draws in from the left ---------- */
+.site-footer__links a,
+.site-footer__legal a {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 100% 100%;
+  background-size: 0 1px;
+  transition:
+    background-size 460ms var(--ease-out),
+    color 220ms ease,
+    transform 460ms var(--ease-out);
+}
+
+.site-footer__links a:hover,
+.site-footer__legal a:hover {
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  transform: translateX(4px);
+}
+
+.site-footer__legal a:hover {
+  transform: none;
+}
+
+/* ---------- liquid fill for round buttons ---------- */
+.icon-btn,
+.round-btn,
+.menu__chev,
+.hero-pause,
+.pdp__nav,
+.cat-row__arrow,
+.order-row__arrow {
+  --liquid: var(--ink);
+  --liquid-ink: var(--ground);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.icon-btn::before,
+.round-btn::before,
+.menu__chev::before,
+.hero-pause::before,
+.pdp__nav::before,
+.cat-row__arrow::before,
+.order-row__arrow::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  left: -50%;
+  top: 110%;
+  width: 200%;
+  aspect-ratio: 1;
+  border-radius: 42%;
+  background: var(--liquid);
+  pointer-events: none;
+  animation: liquid-turn 4.5s linear infinite paused;
+  transition: top 640ms var(--ease-out);
+}
+
+.icon-btn:hover::before,
+.round-btn:not(:disabled):hover::before,
+.menu__chev:hover::before,
+.hero-pause:hover::before,
+.pdp__nav:hover::before,
+.cat-row:hover .cat-row__arrow::before,
+.order-row:hover .order-row__arrow::before {
+  top: -55%;
+  animation-play-state: running;
+}
+
+.icon-btn:hover,
+.round-btn:not(:disabled):hover,
+.menu__chev:hover,
+.hero-pause:hover,
+.pdp__nav:hover,
+.cat-row:hover .cat-row__arrow,
+.order-row:hover .order-row__arrow {
+  background: transparent;
+  color: var(--liquid-ink);
+  transition: color 260ms ease 120ms;
+}
+
+.icon-btn--soft:hover {
+  background: var(--wash);
+}
+
+/* the masthead over a hero and the slideshow controls fill with the hero's own colours */
+.masthead[data-overlay='true'][data-at-top='true'] .icon-btn,
+.hero-pause {
+  --liquid: var(--hero-ink, #f7f6f3);
+  --liquid-ink: var(--hero-ground, var(--ink));
+}
+
+@keyframes liquid-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ---------- minimal style: square corners, optional gapless grids ---------- */
+html[data-style='minimal'] body *:not(.swatch, .pdp__swatch, .hotspot__dot, .hotspot__dot span, .bag-button__count, .sheet__count, .code-box, .look-spot__dot, .look-spot__dot span, .auth-art img) {
+  border-radius: 0 !important;
+}
+
+html[data-style='minimal'][data-gaps='none'] :is(.grid, .lookbook__grid, .menu__cats, .menu__tiles, .menu-promos, .stack-cards__list) {
+  gap: 0 !important;
+}
+
+html[data-style='minimal'][data-gaps='none'] .lookbook__grid {
+  padding: 0;
+}
+
+html[data-style='minimal'][data-gaps='none'] .rail {
+  gap: 0 !important;
+}
+
+html[data-style='minimal'][data-gaps='none'] .grid {
+  row-gap: 0 !important;
+}
+
+html[data-style='minimal'][data-gaps='none'] .card {
+  padding-bottom: 22px;
+  outline: 1px solid var(--line);
+  outline-offset: -0.5px;
+}
+
+html[data-style='minimal'][data-gaps='none'] .card > :not(.card__media) {
+  padding-inline: 14px;
+}
+
+html[data-style='minimal'][data-gaps='none'] .edit-list {
+  gap: 0 !important;
+}
+
+/* the menu sits against the left edge of the screen in minimal mode */
+@media (min-width: 761px) {
+  html[data-style='minimal'] .sheet-root[data-side='left'] .sheet-frame {
+    left: 0;
+  }
+
+  html[data-style='minimal'] .sheet-root[data-side='left'] .sheet.menu {
+    max-height: calc(100dvh - 108px);
+  }
+
+  html[data-style='minimal'] .sheet-root[data-side='right'] .sheet-frame {
+    top: 0;
+    right: 0;
+    bottom: 0;
+  }
+}
