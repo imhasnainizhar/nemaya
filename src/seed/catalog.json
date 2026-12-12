@@ -1,0 +1,262 @@
+{
+ "COLORS": {
+  "bark": {
+   "hex": "#3A322A",
+   "shade": "#2A241D",
+   "label": "Bark"
+  },
+  "sand": {
+   "hex": "#D9CBB4",
+   "shade": "#C4B396",
+   "label": "Sand"
+  },
+  "linen": {
+   "hex": "#EFE8DC",
+   "shade": "#DDD3C2",
+   "label": "Linen"
+  },
+  "moss": {
+   "hex": "#5E6B45",
+   "shade": "#4A5536",
+   "label": "Moss"
+  },
+  "clay": {
+   "hex": "#B5643C",
+   "shade": "#96502E",
+   "label": "Clay"
+  },
+  "stone": {
+   "hex": "#8A8072",
+   "shade": "#73695C",
+   "label": "Stone"
+  },
+  "sage": {
+   "hex": "#A9B49A",
+   "shade": "#919C82",
+   "label": "Sage"
+  },
+  "ochre": {
+   "hex": "#C99A4B",
+   "shade": "#AD8136",
+   "label": "Ochre"
+  }
+ },
+ "SIZES": [
+  "S",
+  "M",
+  "L",
+  "XL",
+  "XXL"
+ ],
+ "PRODUCTS": [
+  {
+   "title": "Essential Oversized Hoodie",
+   "handle": "essential-oversized-hoodie",
+   "garment": "hoodie",
+   "category": "Hoodies",
+   "collection": "Essentials",
+   "price": 89.99,
+   "sale": 59.99,
+   "colors": [
+    "bark",
+    "sand",
+    "moss",
+    "clay"
+   ],
+   "description": "Heavyweight brushed cotton in a relaxed, dropped-shoulder fit. Our most-loved layer — soft, structured and made to be lived in.",
+   "material": "100% organic cotton, 420gsm"
+  },
+  {
+   "title": "Earth Zip Hoodie",
+   "handle": "earth-zip-hoodie",
+   "garment": "zip_hoodie",
+   "category": "Hoodies",
+   "collection": "Earth Tones",
+   "price": 64.99,
+   "colors": [
+    "stone",
+    "bark",
+    "sage"
+   ],
+   "description": "A full-zip hoodie with a tonal two-way zipper and deep kangaroo pockets.",
+   "material": "80% organic cotton, 20% recycled polyester"
+  },
+  {
+   "title": "Classic Crew Sweatshirt",
+   "handle": "classic-crew-sweatshirt",
+   "garment": "sweatshirt",
+   "category": "Hoodies",
+   "collection": "Essentials",
+   "price": 54.99,
+   "colors": [
+    "sand",
+    "moss",
+    "bark"
+   ],
+   "description": "A clean crewneck with ribbed trims and a slightly boxy body.",
+   "material": "100% organic cotton fleece"
+  },
+  {
+   "title": "Heavyweight Boxy Tee",
+   "handle": "heavyweight-boxy-tee",
+   "garment": "tee",
+   "category": "Tops",
+   "collection": "Essentials",
+   "price": 32,
+   "colors": [
+    "linen",
+    "bark",
+    "clay",
+    "sage"
+   ],
+   "description": "Thick, dense jersey cut boxy with a tight collar that keeps its shape wash after wash.",
+   "material": "100% organic cotton, 260gsm"
+  },
+  {
+   "title": "Linen Overshirt",
+   "handle": "linen-overshirt",
+   "garment": "shirt",
+   "category": "Tops",
+   "collection": "Earth Tones",
+   "price": 74,
+   "colors": [
+    "linen",
+    "stone",
+    "ochre"
+   ],
+   "description": "Breathable washed linen with a chest pocket and horn-look buttons. Wear it open as a light jacket.",
+   "material": "100% European flax linen"
+  },
+  {
+   "title": "Relaxed Cargo Pant",
+   "handle": "relaxed-cargo-pant",
+   "garment": "cargo",
+   "category": "Bottoms",
+   "collection": "Earth Tones",
+   "price": 79,
+   "sale": 63,
+   "colors": [
+    "stone",
+    "moss",
+    "bark"
+   ],
+   "description": "Roomy through the leg with bellow pockets and an adjustable hem.",
+   "material": "Organic cotton ripstop"
+  },
+  {
+   "title": "Wide Leg Trouser",
+   "handle": "wide-leg-trouser",
+   "garment": "pants",
+   "category": "Bottoms",
+   "price": 69,
+   "colors": [
+    "sand",
+    "bark",
+    "ochre"
+   ],
+   "description": "A soft-draping wide leg with a high rise and pressed front crease.",
+   "material": "Tencel™ lyocell blend"
+  },
+  {
+   "title": "Quilted Puffer Jacket",
+   "handle": "quilted-puffer-jacket",
+   "garment": "puffer",
+   "category": "Outerwear",
+   "collection": "Earth Tones",
+   "price": 139,
+   "colors": [
+    "moss",
+    "bark",
+    "sand"
+   ],
+   "description": "Lightweight warmth with recycled insulation and a stand collar.",
+   "material": "Recycled nylon shell, recycled fill"
+  },
+  {
+   "title": "Corduroy Work Jacket",
+   "handle": "corduroy-work-jacket",
+   "garment": "jacket",
+   "category": "Outerwear",
+   "price": 118,
+   "colors": [
+    "clay",
+    "bark"
+   ],
+   "description": "Wide-wale corduroy chore jacket with patch pockets and a boxy cut.",
+   "material": "100% cotton corduroy"
+  },
+  {
+   "title": "Rib Knit Beanie",
+   "handle": "rib-knit-beanie",
+   "garment": "beanie",
+   "category": "Accessories",
+   "price": 24,
+   "colors": [
+    "clay",
+    "moss",
+    "bark",
+    "sand"
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "description": "Chunky rib knit with a fold-over cuff.",
+   "material": "Merino wool blend"
+  },
+  {
+   "title": "Canvas Market Tote",
+   "handle": "canvas-market-tote",
+   "garment": "tote",
+   "category": "Accessories",
+   "price": 28,
+   "colors": [
+    "linen",
+    "bark"
+   ],
+   "sizes": [
+    "One size"
+   ],
+   "description": "Heavy canvas tote with long handles and an inner pocket.",
+   "material": "16oz organic cotton canvas"
+  }
+ ],
+ "CATEGORIES": [
+  {
+   "name": "Hoodies",
+   "handle": "hoodies",
+   "blurb": "Heavyweight fleece, built for layering."
+  },
+  {
+   "name": "Tops",
+   "handle": "tops",
+   "blurb": "Boxy tees and breathable overshirts."
+  },
+  {
+   "name": "Bottoms",
+   "handle": "bottoms",
+   "blurb": "Relaxed cuts with room to move."
+  },
+  {
+   "name": "Outerwear",
+   "handle": "outerwear",
+   "blurb": "Weather-ready layers in earthy tones."
+  },
+  {
+   "name": "Accessories",
+   "handle": "accessories",
+   "blurb": "The finishing pieces."
+  }
+ ],
+ "COLLECTIONS": [
+  {
+   "title": "Essentials",
+   "handle": "essentials",
+   "description": "The pieces we reach for every day — dense cotton, quiet colours and cuts that only get better with wear."
+  },
+  {
+   "title": "Earth Tones",
+   "handle": "earth-tones",
+   "description": "Our autumn drop, dyed in shades of moss, clay and stone. Made slow, in small runs."
+  }
+ ]
+}
