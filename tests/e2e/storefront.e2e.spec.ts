@@ -1,0 +1,33 @@
+import { expect, test } from '@playwright/test'
+
+test('home renders the seeded hero and chrome', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+  await expect(page.getByRole('button', { name: /^Bag, 0 items$/ })).toBeVisible()
+})
+
+test('shop filters keep the URL in sync', async ({ page }) => {
+  await page.goto('/shop')
+  const cards = page.locator('main a[href^="/products/"]')
+  await expect(cards.first()).toBeVisible()
+  const total = await cards.count()
+  await page.goto('/shop?sale=1')
+  await expect(page.getByRole('heading', { name: 'Sale' })).toBeVisible()
+  expect(await cards.count()).toBeLessThan(total)
+})
+
+test('a product goes into the bag once a size is chosen', async ({ page }) => {
+  await page.goto('/shop')
+  await page.locator('main a[href^="/products/"]').first().click()
+  const add = page.getByRole('button', { name: /^Add to bag/ })
+  await add.click()
+  await expect(page.getByRole('alert')).toHaveText('Choose a size to add this to your bag.')
+  await page.getByRole('radiogroup').getByRole('radio', { disabled: false }).first().click()
+  await add.click()
+  await expect(page.getByRole('button', { name: /^Bag, 1 item$/ })).toBeVisible()
+})
+
+test('build mode is closed to visitors', async ({ page }) => {
+  await page.goto('/build')
+  await expect(page).toHaveURL(/\/sign-in\?next=%2Fbuild|\/sign-in\?next=\/build/)
+})
