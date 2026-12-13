@@ -4,23 +4,54 @@ import Link from 'next/link'
 import { usePathname, useRouter } from 'next/navigation'
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 
+import type { SearchPreview } from '@/app/(frontend)/search/preview/route'
 import { useBag } from '@/components/bag/BagProvider'
 import { ArrowIcon, CloseIcon } from '@/components/icons'
 import { useDialog } from '@/components/useDialog'
+import { formatMoney } from '@/lib/money'
 
-type Props = { suggestions: string[]; categories: { slug: string; title: string }[] }
+type Props = { suggestions: string[]; categories: { slug: string; title: string }[]; currency: string }
+
+const DEBOUNCE_MS = 180
 
 export const searchHref = (query: string): string => `/search?q=${encodeURIComponent(query.trim())}`
 
 /** Opens from the header's search button. Submitting goes to the search page, where visitors keep searching. */
-export function SearchDialog({ suggestions, categories }: Props) {
+export function SearchDialog({ suggestions, categories, currency }: Props) {
   const { panel, closePanel } = useBag()
   const open = panel === 'search'
   const router = useRouter()
   const pathname = usePathname()
   const frame = useRef<HTMLDivElement>(null)
   const [query, setQuery] = useState('')
+  const [preview, setPreview] = useState<SearchPreview | null>(null)
+  const [loading, setLoading] = useState(false)
   useDialog(open, closePanel, frame)
+
+  const trimmed = query.trim()
+  useEffect(() => {
+    if (!trimmed) return
+    const controller = new AbortController()
+    const timer = window.setTimeout(async () => {
+      setLoading(true)
+      try {
+        const response = await fetch(`/search/preview?q=${encodeURIComponent(trimmed)}`, { signal: controller.signal })
+        if (response.ok) setPreview((await response.json()) as SearchPreview)
+      } catch {
+        // Aborted by the next keystroke, or offline: the previous preview stays.
+      } finally {
+        if (!controller.signal.aborted) setLoading(false)
+      }
+    }, DEBOUNCE_MS)
+    return () => {
+      controller.abort()
+      window.clearTimeout(timer)
+    }
+  }, [trimmed])
+
+  const shown = trimmed && preview ? preview : null
+  // Results for an older query stay on screen, dimmed, until the new ones arrive.
+  const stale = !shown || shown.query !== trimmed
 
   useEffect(() => {
     closePanel()
@@ -66,7 +97,41 @@ export function SearchDialog({ suggestions, categories }: Props) {
               Search <ArrowIcon size={18} />
             </button>
           </form>
-          <div className="search-dialog__hints">
+          {trimmed ? (
+            <div className="search-preview" data-loading={loading || stale} aria-busy={loading || stale}>
+              <p className="search-dialog__label" aria-live="polite">
+                {shown && !stale ? (shown.total === 0 ? `Nothing matches “${shown.query}” yet` : `${shown.total} ${shown.total === 1 ? 'piece' : 'pieces'} for “${shown.query}”`) : 'Looking…'}
+              </p>
+              {shown && shown.items.length > 0 ? (
+                <ul className="search-preview__list">
+                  {shown.items.map((item, index) => (
+                    <li key={item.slug} style={{ '--i': index } as React.CSSProperties}>
+                      <Link href={`/products/${item.slug}`} className="search-preview__item">
+                        <span className="search-preview__image">
+                          {/* eslint-disable-next-line @next/next/no-img-element -- SVG product art */}
+                          <img src={item.image} alt={item.alt} />
+                        </span>
+                        <span className="search-preview__text">
+                          <span>{item.title}</span>
+                          <span className="search-preview__meta">{item.category}</span>
+                        </span>
+                        <span className="search-preview__price">
+                          {formatMoney(item.price, currency)}
+                          {item.compareAtPrice ? <s>{formatMoney(item.compareAtPrice, currency)}</s> : null}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              {shown && shown.total > shown.items.length ? (
+                <Link href={searchHref(trimmed)} className="link-button search-preview__all">
+                  See all {shown.total} results <ArrowIcon size={16} />
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
+          <div className="search-dialog__hints" hidden={Boolean(shown && shown.total > 0)}>
             <div>
               <p className="search-dialog__label">Popular searches</p>
               <div className="search-dialog__chips">

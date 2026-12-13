@@ -7,6 +7,7 @@ import { Footer } from '@/components/chrome/Footer'
 import { FooterGate } from '@/components/chrome/FooterGate'
 import { Header } from '@/components/chrome/Header'
 import { Menu } from '@/components/chrome/Menu'
+import { Preloader } from '@/components/chrome/Preloader'
 import { RootAttributes } from '@/components/chrome/RootAttributes'
 import { SearchDialog } from '@/components/chrome/SearchDialog'
 import { isOnSale, newest } from '@/lib/catalog'
@@ -60,6 +61,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
     <html lang="en" className={`${inter.variable} ${interTight.variable}`} data-motion={settings.motion} data-style={settings.style} data-gaps={gaps}>
       <body>
         <RootAttributes motion={settings.motion} style={settings.style} gaps={gaps} />
+        <Preloader />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
@@ -77,7 +79,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
             edits={edits}
             promos={{ sale: catalog.products.find(isOnSale) ?? null, newest: latest[0] ?? null }}
           />
-          <SearchDialog suggestions={popularColours} categories={catalog.categories.map(({ slug, title }) => ({ slug, title }))} />
+          <SearchDialog suggestions={popularColours} categories={catalog.categories.map(({ slug, title }) => ({ slug, title }))} currency={settings.currency} />
           <BagPanel
             currency={settings.currency}
             freeShippingFrom={settings.freeShippingFrom}
