@@ -1177,6 +1177,10 @@
   gap: 24px;
 }
 
+.search-dialog__hints[hidden] {
+  display: none;
+}
+
 .search-dialog__label {
   margin: 0 0 10px;
   font-size: 13px;
@@ -1235,6 +1239,102 @@
 
 .search-root[data-open='true'] .search-line {
   animation: rise 640ms var(--ease-out) both 120ms;
+}
+
+.search-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 200ms ease;
+}
+
+.search-preview[data-loading='true'] .search-preview__list {
+  opacity: 0.55;
+}
+
+.search-preview__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  transition: opacity 200ms ease;
+}
+
+.search-preview__list li {
+  animation: rise 420ms var(--ease-out) both calc(var(--i, 0) * 50ms);
+}
+
+.search-preview__item {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 14px 8px 8px;
+  border-radius: 18px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--wash);
+  transition: background-color 200ms ease, transform 260ms var(--ease-out);
+}
+
+.search-preview__item:hover,
+.search-preview__item:focus-visible {
+  background: var(--tile);
+  transform: translateY(-2px);
+}
+
+.search-preview__image {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--tile);
+}
+
+.search-preview__image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.search-preview__text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.search-preview__text > span:first-child {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.search-preview__meta {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.search-preview__price {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  font-variant-numeric: tabular-nums;
+}
+
+.search-preview__price s {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.search-preview__all {
+  align-self: flex-start;
 }
 
 @media (max-width: 760px) {

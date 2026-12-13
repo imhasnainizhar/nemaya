@@ -128,6 +128,19 @@ export const Products: CollectionConfig = {
     { name: 'cutout', type: 'upload', relationTo: 'media', admin: { description: 'Transparent image used in motion sections.' } },
     { name: 'sizes', type: 'select', hasMany: true, options: sizeOptions, required: true },
     { name: 'soldOutSizes', type: 'select', hasMany: true, options: sizeOptions },
+    {
+      name: 'stock',
+      type: 'array',
+      admin: {
+        description:
+          'Leave empty to sell without counting stock. Once there are rows, a colour and size with no row counts as none left, and paid orders count stock down.',
+      },
+      fields: [
+        { name: 'colour', type: 'select', options: colourOptions, required: true },
+        { name: 'size', type: 'select', options: sizeOptions, required: true },
+        { name: 'quantity', type: 'number', required: true, min: 0, defaultValue: 0, admin: { step: 1 } },
+      ],
+    },
     { name: 'releasedAt', type: 'date', required: true, index: true },
   ],
 }
@@ -166,6 +179,22 @@ export const Orders: CollectionConfig = {
     { name: 'total', type: 'number', required: true },
     { name: 'shipTo', type: 'textarea', required: true },
     { name: 'placedAt', type: 'date', required: true },
+    { name: 'currency', type: 'text', required: true, defaultValue: 'USD' },
+    {
+      name: 'stripeSessionId',
+      type: 'text',
+      unique: true,
+      index: true,
+      admin: { readOnly: true, position: 'sidebar', description: 'Set for orders paid through Stripe Checkout.' },
+    },
+    { name: 'paymentIntent', type: 'text', admin: { readOnly: true, position: 'sidebar' } },
+    {
+      name: 'stockShort',
+      label: 'Paid for more than was in stock',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { position: 'sidebar', description: 'Two shoppers bought the last pieces at once. Contact the customer or restock.' },
+    },
     { name: 'shippedAt', type: 'date' },
     { name: 'deliveredAt', type: 'date' },
   ],

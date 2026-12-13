@@ -192,6 +192,17 @@ export interface Product {
   cutout?: (number | null) | Media;
   sizes: ('XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL' | 'One size')[];
   soldOutSizes?: ('XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL' | 'One size')[] | null;
+  /**
+   * Leave empty to sell without counting stock. Once there are rows, a colour and size with no row counts as none left, and paid orders count stock down.
+   */
+  stock?:
+    | {
+        colour: 'bark' | 'sand' | 'linen' | 'moss' | 'clay' | 'stone' | 'sage' | 'ochre';
+        size: 'XS' | 'S' | 'M' | 'L' | 'XL' | 'XXL' | 'One size';
+        quantity: number;
+        id?: string | null;
+      }[]
+    | null;
   releasedAt: string;
   updatedAt: string;
   createdAt: string;
@@ -300,6 +311,16 @@ export interface Order {
   total: number;
   shipTo: string;
   placedAt: string;
+  currency: string;
+  /**
+   * Set for orders paid through Stripe Checkout.
+   */
+  stripeSessionId?: string | null;
+  paymentIntent?: string | null;
+  /**
+   * Two shoppers bought the last pieces at once. Contact the customer or restock.
+   */
+  stockShort?: boolean | null;
   shippedAt?: string | null;
   deliveredAt?: string | null;
   updatedAt: string;
@@ -952,6 +973,14 @@ export interface ProductsSelect<T extends boolean = true> {
   cutout?: T;
   sizes?: T;
   soldOutSizes?: T;
+  stock?:
+    | T
+    | {
+        colour?: T;
+        size?: T;
+        quantity?: T;
+        id?: T;
+      };
   releasedAt?: T;
   updatedAt?: T;
   createdAt?: T;
@@ -981,6 +1010,10 @@ export interface OrdersSelect<T extends boolean = true> {
   total?: T;
   shipTo?: T;
   placedAt?: T;
+  currency?: T;
+  stripeSessionId?: T;
+  paymentIntent?: T;
+  stockShort?: T;
   shippedAt?: T;
   deliveredAt?: T;
   updatedAt?: T;
@@ -1364,6 +1397,10 @@ export interface SiteSetting {
   announcement?: string | null;
   freeShippingFrom: number;
   shippingFee: number;
+  /**
+   * Two-letter country codes, separated by commas. Checkout only accepts addresses in these countries.
+   */
+  shipsTo: string;
   currency: 'USD' | 'EUR' | 'GBP';
   /**
    * Minimal squares off every corner and puts the menu against the screen edge.
@@ -1385,6 +1422,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   announcement?: T;
   freeShippingFrom?: T;
   shippingFee?: T;
+  shipsTo?: T;
   currency?: T;
   style?: T;
   minimalGaps?: T;

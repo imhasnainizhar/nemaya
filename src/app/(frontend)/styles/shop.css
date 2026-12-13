@@ -1988,6 +1988,60 @@ input[role='switch']:checked::after {
   color: #4f4b44;
 }
 
+.checkout__pay {
+  width: 100%;
+  justify-content: center;
+}
+
+.checkout__fine {
+  margin: -4px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.checkout__error {
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--clay) 12%, var(--ground));
+  color: var(--rust);
+  font-size: 14px;
+}
+
+.checkout__error p,
+.checkout__error ul {
+  margin: 0;
+}
+
+.checkout__error ul {
+  margin-top: 6px;
+  padding-left: 18px;
+}
+
+.checkout--done {
+  max-width: 720px;
+  padding-top: 64px;
+  padding-bottom: 96px;
+}
+
+.checkout__done-body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+.checkout__done-body p {
+  margin: 0;
+}
+
+.checkout__done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
 @media (max-width: 860px) {
   .checkout__grid {
     grid-template-columns: 1fr;

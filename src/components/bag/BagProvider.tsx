@@ -29,6 +29,7 @@ type BagContext = {
   add: (line: Omit<BagLine, 'quantity'>, quantity?: number) => void
   setQuantity: (line: BagLine, quantity: number) => void
   remove: (line: BagLine) => void
+  clear: () => void
   panel: Panel
   openPanel: (panel: Exclude<Panel, null>) => void
   closePanel: () => void
@@ -82,6 +83,8 @@ export function BagProvider({ children }: { children: ReactNode }) {
 
   const remove = useCallback<BagContext['remove']>((line) => update((prev) => prev.filter((item) => lineKey(item) !== lineKey(line))), [update])
 
+  const clear = useCallback(() => update(() => []), [update])
+
   const value = useMemo<BagContext>(
     () => ({
       lines: current,
@@ -90,12 +93,13 @@ export function BagProvider({ children }: { children: ReactNode }) {
       add,
       setQuantity,
       remove,
+      clear,
       panel,
       openPanel: setPanel,
       closePanel: () => setPanel(null),
       lastAdded,
     }),
-    [current, add, setQuantity, remove, panel, lastAdded],
+    [current, add, setQuantity, remove, clear, panel, lastAdded],
   )
 
   return <Context.Provider value={value}>{children}</Context.Provider>

@@ -283,6 +283,7 @@ export async function seed(payload: Payload): Promise<void> {
       placedAt: placedAt.toISOString(),
       shippedAt: new Date(placedAt.getTime() + 86_400_000).toISOString(),
       deliveredAt: order.status === 'delivered' ? new Date(placedAt.getTime() + 4 * 86_400_000).toISOString() : null,
+      currency: 'USD',
     }
     const existing = await payload.find({ collection: 'orders', where: { number: { equals: order.number } }, limit: 1, depth: 0, overrideAccess: true })
     const doc = existing.docs[0]
