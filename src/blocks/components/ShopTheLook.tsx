@@ -1,14 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
-import type { PreviewMessage } from '@/components/build/messages'
 import { ArrowIcon } from '@/components/icons'
 import type { ShopProduct } from '@/lib/catalog'
 import { formatMoney } from '@/lib/money'
 
-type Spot = { product: ShopProduct; art: string; x: number; y: number }
+import { useSpotDrag, type SpotPosition } from './useSpotDrag'
+
+type Spot = SpotPosition & { product: ShopProduct; art: string }
 
 type Props = {
   eyebrow: string
@@ -23,24 +24,10 @@ type Props = {
   editable: boolean
 }
 
-type Drag = { index: number; pointer: number; startX: number; startY: number; moved: boolean }
-
-const clamp = (value: number) => Math.round(Math.min(97, Math.max(3, value)) * 10) / 10
-
 export function ShopTheLook({ eyebrow, heading, body, image, imageSide, background, spots, currency, editable }: Props) {
   const [open, setOpen] = useState<number | null>(null)
-  const [positions, setPositions] = useState(() => spots.map(({ x, y }) => ({ x, y })))
   const media = useRef<HTMLDivElement>(null)
-  const drag = useRef<Drag | null>(null)
-  const justDragged = useRef(false)
-
-  // Saved positions come back from the server after a drop; take them over the local copy.
-  const serverPositions = spots.map(({ x, y }) => `${x},${y}`).join(';')
-  const [synced, setSynced] = useState(serverPositions)
-  if (synced !== serverPositions) {
-    setSynced(serverPositions)
-    setPositions(spots.map(({ x, y }) => ({ x, y })))
-  }
+  const { positions, handlers, swallowClick } = useSpotDrag(spots, editable, media, () => setOpen(null))
 
   useEffect(() => {
     if (open === null) return
@@ -58,47 +45,8 @@ export function ShopTheLook({ eyebrow, heading, body, image, imageSide, backgrou
     }
   }, [open])
 
-  const toPercent = (event: PointerEvent) => {
-    const box = media.current?.getBoundingClientRect()
-    if (!box) return null
-    return { x: clamp(((event.clientX - box.left) / box.width) * 100), y: clamp(((event.clientY - box.top) / box.height) * 100) }
-  }
-
-  const onPointerDown = (index: number, event: PointerEvent<HTMLButtonElement>) => {
-    // An admin browsing the storefront in draft mode gets the same render; only build mode's frame drags.
-    if (!editable || document.documentElement.dataset.embedded !== 'true') return
-    event.currentTarget.setPointerCapture(event.pointerId)
-    drag.current = { index, pointer: event.pointerId, startX: event.clientX, startY: event.clientY, moved: false }
-  }
-
-  const onPointerMove = (event: PointerEvent<HTMLButtonElement>) => {
-    const current = drag.current
-    if (!current || current.pointer !== event.pointerId) return
-    if (!current.moved && Math.hypot(event.clientX - current.startX, event.clientY - current.startY) < 4) return
-    current.moved = true
-    setOpen(null)
-    const next = toPercent(event)
-    if (next) setPositions((prev) => prev.map((position, index) => (index === current.index ? next : position)))
-  }
-
-  const onPointerUp = (event: PointerEvent<HTMLButtonElement>) => {
-    const current = drag.current
-    drag.current = null
-    if (!current?.moved) return
-    justDragged.current = true
-    const next = toPercent(event)
-    const blockId = media.current?.closest('[data-block]')?.getAttribute('data-block')
-    if (!next || !blockId) return
-    const message: PreviewMessage = { type: 'nemaya:move-spot', id: blockId, index: current.index, ...next }
-    window.parent.postMessage(message, window.location.origin)
-  }
-
   const onClick = (index: number) => {
-    // A finished drag also produces a click; the pointer handlers already dealt with it.
-    if (justDragged.current) {
-      justDragged.current = false
-      return
-    }
+    if (swallowClick()) return
     setOpen((value) => (value === index ? null : index))
   }
 
@@ -134,12 +82,7 @@ export function ShopTheLook({ eyebrow, heading, body, image, imageSide, backgrou
                 aria-label={`${product.title}, ${formatMoney(product.price, currency)}`}
                 aria-expanded={expanded}
                 onClick={() => onClick(index)}
-                onPointerDown={(event) => onPointerDown(index, event)}
-                onPointerMove={onPointerMove}
-                onPointerUp={onPointerUp}
-                onPointerCancel={() => {
-                  drag.current = null
-                }}
+                {...handlers(index)}
               >
                 <span />
               </button>

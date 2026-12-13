@@ -397,6 +397,9 @@ export interface HeroCampaignBlock {
    * The hero takes the full height of the screen, phones included.
    */
   fullHeight?: boolean | null;
+  /**
+   * Drag the dots on the preview to move them.
+   */
   hotspots?:
     | {
         product: number | Product;

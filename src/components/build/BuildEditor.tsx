@@ -161,11 +161,13 @@ export function BuildEditor({ page, pages, initialLayout, initialSettings, initi
         setSelection({ kind: 'block', id })
         change(`block:${id}`, 'layout', (current) => ({
           ...current,
-          layout: current.layout.map((block) =>
-            block.id === id && Array.isArray(block.spots)
-              ? { ...block, spots: block.spots.map((spot: unknown, spotIndex: number) => (spotIndex === index && spot && typeof spot === 'object' ? { ...spot, x, y } : spot)) }
-              : block,
-          ),
+          layout: current.layout.map((block) => {
+            // Shop the look keeps its dots in `spots`, the campaign hero in `hotspots`.
+            const key = Array.isArray(block.spots) ? 'spots' : Array.isArray(block.hotspots) ? 'hotspots' : null
+            const list = key ? block[key] : null
+            if (block.id !== id || !key || !Array.isArray(list)) return block
+            return { ...block, [key]: list.map((spot: unknown, spotIndex: number) => (spotIndex === index && spot && typeof spot === 'object' ? { ...spot, x, y } : spot)) }
+          }),
         }))
       }
       if (parsed.data.type === 'nemaya:ready') post({ type: 'nemaya:highlight', id: selection.kind === 'block' ? selection.id : null })

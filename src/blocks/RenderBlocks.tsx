@@ -46,12 +46,13 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           ctaHref={edit ? `/collections/${edit.slug}` : '/shop'}
           background={block.background ?? edit?.background ?? '#2F3624'}
           art={edit ? editArt(ctx, edit, 3) : []}
-          hotspots={(block.hotspots ?? []).flatMap((spot) => {
+          hotspots={(block.hotspots ?? []).flatMap((spot, slot) => {
             const [product] = resolveProducts(ctx, [spot.product])
-            return product ? [{ product, x: spot.x, y: spot.y }] : []
+            return product ? [{ product, x: spot.x, y: spot.y, slot }] : []
           })}
           currency={ctx.currency}
           fullHeight={block.fullHeight ?? false}
+          editable={ctx.preview}
         />
       )
     }
@@ -78,9 +79,9 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           image={mediaUrl(block.image)}
           imageSide={block.imageSide === 'right' ? 'right' : 'left'}
           background={block.background ?? '#DCE3D3'}
-          spots={(block.spots ?? []).flatMap((spot) => {
+          spots={(block.spots ?? []).flatMap((spot, slot) => {
             const [product] = resolveProducts(ctx, [spot.product])
-            return product ? [{ product, art: cutoutOf(product), x: spot.x, y: spot.y }] : []
+            return product ? [{ product, art: cutoutOf(product), x: spot.x, y: spot.y, slot }] : []
           })}
           currency={ctx.currency}
           editable={ctx.preview}

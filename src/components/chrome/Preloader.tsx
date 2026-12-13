@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 const MIN_MS = 1100
 const PART_MS = 1500
-const PASS_MS = 1700
+const SEEN_MIN_MS = 350
 const FINISH_MS = 450
 const PUFFS = 10
 const WORDMARK = 'nemaya'
@@ -13,7 +13,7 @@ const MATERIALS = ['Organic cotton', 'European flax', 'Recycled fill', 'Made slo
 const SEEN_KEY = 'nemaya:intro-seen'
 
 /**
- * Runs before hydration. The full intro plays once per visit; later full page loads only sweep the clouds across.
+ * Runs before hydration. The full intro plays once per visit; later full page loads show only the clouds, no text.
  * It is skipped entirely inside build mode's preview frame and for visitors who ask for less motion.
  * Marking the element (not removing it) keeps hydration intact.
  */
@@ -21,7 +21,7 @@ const SKIP_SCRIPT = `try{var e=document.getElementById('preloader');if(window.se
 
 type Phase = 'run' | 'part' | 'gone'
 
-/** The first full page load of a visit: a sky of drifting clouds that part once the page is ready. Later loads: a cloud sweep. */
+/** Full page loads: a sky of drifting clouds that part once the page is ready. The first load of a visit also shows the wordmark. */
 export function Preloader() {
   const root = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>('run')
@@ -33,8 +33,20 @@ export function Preloader() {
       return
     }
     if (root.current.hasAttribute('data-seen')) {
-      const timer = window.setTimeout(() => setPhase('gone'), PASS_MS)
-      return () => window.clearTimeout(timer)
+      let timer = 0
+      const part = () => {
+        setPhase('part')
+        timer = window.setTimeout(() => setPhase('gone'), PART_MS)
+      }
+      const onReady = () => {
+        timer = window.setTimeout(part, SEEN_MIN_MS)
+      }
+      if (document.readyState === 'complete') onReady()
+      else window.addEventListener('load', onReady, { once: true })
+      return () => {
+        window.clearTimeout(timer)
+        window.removeEventListener('load', onReady)
+      }
     }
     const start = performance.now()
     let loaded = document.readyState === 'complete'
