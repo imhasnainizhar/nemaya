@@ -1,6 +1,9 @@
+import { adminOr404 } from '@/auth/adminGate'
+
 import { enterBuildMode } from '../actions'
 
-export default function EnterBuildMode() {
+export default async function EnterBuildMode() {
+  await adminOr404()
   return (
     <main className="b-enter">
       <form action={enterBuildMode} className="b-enter__card">

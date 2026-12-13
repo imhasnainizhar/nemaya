@@ -3,11 +3,13 @@
 import { revalidatePath } from 'next/cache'
 import { draftMode } from 'next/headers'
 import { redirect } from 'next/navigation'
+
+import { adminOr404 } from '@/auth/adminGate'
 import { ValidationError } from 'payload'
 import { z } from 'zod'
 
 import { PAGE_BLOCKS } from '@/blocks/schema'
-import { getViewer, payloadClient } from '@/lib/data'
+import { payloadClient } from '@/lib/data'
 import type { User } from '@/payload-types'
 
 const BLOCK_TYPES = PAGE_BLOCKS.map((block) => block.slug) as [string, ...string[]]
@@ -30,11 +32,7 @@ export type BuildSettings = z.infer<typeof Settings>
 
 export type SaveResult = { ok: true; savedAt: string } | { ok: false; message: string }
 
-const requireAdmin = async (): Promise<User> => {
-  const viewer = await getViewer()
-  if (!viewer || viewer.role !== 'admin') redirect('/sign-in?next=/build')
-  return viewer
-}
+const requireAdmin = (): Promise<User> => adminOr404()
 
 const describe = (error: unknown): string => {
   if (error instanceof ValidationError) {
