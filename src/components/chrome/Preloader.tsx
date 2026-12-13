@@ -1,22 +1,23 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
-const SEEN_KEY = 'nemaya.intro'
 const MIN_MS = 1100
 const PART_MS = 1500
 const FINISH_MS = 450
 const PUFFS = 10
+const WORDMARK = 'nemaya'
+const MATERIALS = ['Organic cotton', 'European flax', 'Recycled fill', 'Made slow, in small runs']
 
 /**
- * Runs before hydration: skips the intro after the first page of a visit, inside build mode's preview frame,
- * and for visitors who ask for less motion. Marking the element (not removing it) keeps hydration intact.
+ * Runs before hydration: skips the intro inside build mode's preview frame and for visitors who ask for less motion.
+ * Marking the element (not removing it) keeps hydration intact.
  */
-const SKIP_SCRIPT = `try{var e=document.getElementById('preloader'),s=window.sessionStorage;if(s.getItem('${SEEN_KEY}')||window.self!==window.top||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='calm'){e.setAttribute('data-skip','')}else{s.setItem('${SEEN_KEY}','1')}}catch(_){}`
+const SKIP_SCRIPT = `try{var e=document.getElementById('preloader');if(window.self!==window.top||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='calm'){e.setAttribute('data-skip','')}}catch(_){}`
 
 type Phase = 'run' | 'part' | 'gone'
 
-/** The first-visit loading screen: a sky of drifting clouds that part once the page is ready. */
+/** The loading screen on every full page load: a sky of drifting clouds that part once the page is ready. */
 export function Preloader() {
   const root = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>('run')
@@ -70,6 +71,9 @@ export function Preloader() {
 
   if (phase === 'gone') return null
 
+  // The materials line steps along with loading rather than on its own timer.
+  const material = Math.min(MATERIALS.length - 1, Math.floor((percent / 100) * MATERIALS.length))
+
   return (
     <>
       <div ref={root} id="preloader" className="preloader" data-phase={phase} aria-hidden="true" suppressHydrationWarning>
@@ -80,21 +84,20 @@ export function Preloader() {
           ))}
         </div>
         <div className="preloader__inner">
-          <div className="preloader__row">
-            <span>nemaya</span>
-            <span>organic streetwear</span>
-          </div>
-          <div className="preloader__count">
-            <span>{percent}</span>
-            <sup>%</sup>
-          </div>
-          <div className="preloader__bar">
+          <p className="preloader__eyebrow">Organic streetwear</p>
+          <p className="preloader__mark">
+            {WORDMARK.split('').map((letter, index) => (
+              <span key={index} style={{ '--i': index } as CSSProperties}>
+                {letter}
+              </span>
+            ))}
+          </p>
+          <div className="preloader__thread">
             <i style={{ transform: `scaleX(${percent / 100})` }} />
           </div>
-          <div className="preloader__row">
-            <span>Weaving the first thread</span>
-            <span>Made slow, in small runs</span>
-          </div>
+          <p className="preloader__material">
+            <span key={material}>{MATERIALS[material]}</span>
+          </p>
         </div>
       </div>
       <script dangerouslySetInnerHTML={{ __html: SKIP_SCRIPT }} />

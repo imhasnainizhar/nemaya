@@ -7,6 +7,7 @@ import { Footer } from '@/components/chrome/Footer'
 import { FooterGate } from '@/components/chrome/FooterGate'
 import { Header } from '@/components/chrome/Header'
 import { Menu } from '@/components/chrome/Menu'
+import { PageTransition } from '@/components/chrome/PageTransition'
 import { Preloader } from '@/components/chrome/Preloader'
 import { RootAttributes } from '@/components/chrome/RootAttributes'
 import { SearchDialog } from '@/components/chrome/SearchDialog'
@@ -62,6 +63,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
       <body>
         <RootAttributes motion={settings.motion} style={settings.style} gaps={gaps} />
         <Preloader />
+        <PageTransition />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
