@@ -36,6 +36,7 @@ To make yourself an admin, add your email to `ADMIN_EMAILS` and sign in with it.
 | `EMAIL_FROM_ADDRESS` | production | Sender address on a domain verified in Resend |
 | `ADMIN_EMAILS` | to have admins | Comma-separated admin emails. Applied at each sign-in: listed emails become admins, admins no longer listed become customers. |
 | `SEED_ADMIN_EMAIL` | seeding | The email that gets the admin role |
+| `NEXT_PUBLIC_SITE_URL` | optional | Public address for canonical links, share images and the sitemap. Defaults to the Vercel production domain. |
 | `STRIPE_SECRET_KEY` | to take payments | Stripe secret key. Leave blank and checkout says payment isn't switched on yet. |
 | `STRIPE_WEBHOOK_SECRET` | to take payments | Signing secret of the Stripe webhook below |
 
