@@ -12,6 +12,16 @@ export const SiteSettings: GlobalConfig = {
     { name: 'freeShippingFrom', label: 'Free shipping from (cents)', type: 'number', required: true, min: 0, defaultValue: 10000 },
     { name: 'shippingFee', label: 'Shipping fee (cents)', type: 'number', required: true, min: 0, defaultValue: 800 },
     {
+      name: 'shipsTo',
+      label: 'Ships to',
+      type: 'text',
+      required: true,
+      defaultValue: 'US, CA, GB, AU',
+      admin: { description: 'Two-letter country codes, separated by commas. Checkout only accepts addresses in these countries.' },
+      validate: (value: unknown) =>
+        typeof value === 'string' && value.split(',').every((code) => /^[A-Z]{2}$/.test(code.trim())) ? true : 'Use two-letter country codes like US, GB',
+    },
+    {
       name: 'currency',
       type: 'select',
       required: true,
