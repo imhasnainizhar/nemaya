@@ -6,13 +6,14 @@ import type { CSSProperties } from 'react'
 import { ShopBrowser } from '@/components/shop/ShopBrowser'
 import { getCatalog, getSettings } from '@/lib/data'
 import { ShopQuery } from '@/lib/shopQuery'
+import { pageMetadata } from '@/lib/pageMetadata'
 
 type Props = { params: Promise<{ slug: string }>; searchParams: Promise<Record<string, string | string[] | undefined>> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const edit = (await getCatalog()).edits.find((item) => item.slug === slug)
-  return edit ? { title: edit.title, description: edit.description } : {}
+  return edit ? pageMetadata({ title: edit.title, description: edit.description, path: `/collections/${edit.slug}`, image: `/og/collection/${edit.slug}` }) : {}
 }
 
 export default async function CollectionPage({ params, searchParams }: Props) {

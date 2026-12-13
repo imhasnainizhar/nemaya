@@ -5,8 +5,9 @@ import { AccountView, type AccountOrder, type AccountTab } from '@/components/ac
 import { productById } from '@/lib/catalog'
 import { getCatalog, getSettings, getViewer, payloadClient } from '@/lib/data'
 import { COLOURS } from '@/lib/palette'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export const metadata: Metadata = { title: 'Account' }
+export const generateMetadata = (): Promise<Metadata> => pageMetadata({ title: 'Account', path: '/account', noindex: true })
 
 const TABS: AccountTab[] = ['orders', 'wishlist', 'settings']
 
