@@ -1,5 +1,6 @@
 import type { AuthStrategy } from 'payload'
 
+import { roleFromList } from './admins'
 import { SESSION_COOKIE, keyedHash } from './tokens'
 
 const readCookie = (header: string | null, name: string): string | undefined => {
@@ -30,8 +31,12 @@ export const emailCodeStrategy: AuthStrategy = {
     if (!session) return { user: null }
 
     const userId = typeof session.user === 'object' ? session.user.id : session.user
-    const user = await payload.findByID({ collection: 'users', id: userId, depth: 0, overrideAccess: true, disableErrors: true })
+    let user = await payload.findByID({ collection: 'users', id: userId, depth: 0, overrideAccess: true, disableErrors: true })
     if (!user) return { user: null }
+
+    // Sessions outlive edits to ADMIN_EMAILS, so the role is brought in line here rather than only at sign-in.
+    const role = roleFromList(user.email, user.role)
+    if (role) user = await payload.update({ collection: 'users', id: user.id, data: { role }, depth: 0, overrideAccess: true })
 
     return { user: { ...user, collection: 'users', _strategy: 'email-code' } }
   },
