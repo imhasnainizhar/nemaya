@@ -160,7 +160,7 @@
 }
 
 /* ---------- minimal style: square corners, optional gapless grids ---------- */
-html[data-style='minimal'] body *:not(.swatch, .pdp__swatch, .hotspot__dot, .hotspot__dot span, .bag-button__count, .sheet__count, .code-box, .look-spot__dot, .look-spot__dot span, .auth-art img) {
+html[data-style='minimal'] body *:not(.swatch, .pdp__swatch, .hotspot__dot, .hotspot__dot span, .bag-button__count, .sheet__count, .code-box, .look-spot__dot, .look-spot__dot span, .auth-art img, .preloader__puff) {
   border-radius: 0 !important;
 }
 
@@ -208,5 +208,139 @@ html[data-style='minimal'][data-gaps='none'] .edit-list {
     top: 0;
     right: 0;
     bottom: 0;
+  }
+}
+
+/* First-visit loading screen: drifting clouds that part outward once the page is ready. */
+.preloader {
+  --cloud: color-mix(in srgb, var(--wash) 78%, var(--moss));
+  --cloud-lit: color-mix(in srgb, var(--cloud) 42%, #fff);
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+}
+
+.preloader[data-skip] {
+  display: none;
+}
+
+.preloader[data-phase='part'] {
+  pointer-events: none;
+}
+
+.preloader__sky {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 120%, color-mix(in srgb, var(--clay) 22%, transparent), transparent 55%), var(--ground);
+  transition: opacity 700ms ease 120ms;
+}
+
+.preloader__clouds {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  contain: strict;
+}
+
+.preloader__puff {
+  --s: clamp(320px, 60vmax, 1000px);
+  position: absolute;
+  width: var(--s);
+  height: var(--s);
+  margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 36% 32%, var(--cloud-lit) 0 18%, transparent 46%),
+    radial-gradient(circle, var(--cloud) 0 40%, color-mix(in srgb, var(--cloud) 55%, transparent) 55%, transparent 71%);
+  animation: preloader-drift 7s ease-in-out calc(var(--d) * -12) infinite;
+}
+
+.preloader__puff:nth-child(1) { --ox: -0.8; --oy: -0.6; --d: 40ms; top: 8%; left: 6%; }
+.preloader__puff:nth-child(2) { --ox: 0; --oy: -1; --d: 0ms; top: -8%; left: 50%; }
+.preloader__puff:nth-child(3) { --ox: 0.8; --oy: -0.6; --d: 90ms; top: 8%; left: 94%; }
+.preloader__puff:nth-child(4) { --ox: -1; --oy: 0; --d: 60ms; top: 50%; left: -8%; }
+.preloader__puff:nth-child(5) { --ox: 1; --oy: 0; --d: 20ms; top: 50%; left: 108%; }
+.preloader__puff:nth-child(6) { --ox: -0.8; --oy: 0.6; --d: 110ms; top: 94%; left: 6%; }
+.preloader__puff:nth-child(7) { --ox: 0; --oy: 1; --d: 50ms; top: 108%; left: 50%; }
+.preloader__puff:nth-child(8) { --ox: 0.8; --oy: 0.6; --d: 130ms; top: 94%; left: 94%; }
+.preloader__puff:nth-child(9) { --ox: -0.7; --oy: -0.7; --d: 80ms; top: 40%; left: 30%; }
+.preloader__puff:nth-child(10) { --ox: 0.7; --oy: 0.7; --d: 100ms; top: 62%; left: 70%; }
+
+@keyframes preloader-drift {
+  50% {
+    translate: calc(var(--ox) * -12px) calc(var(--oy) * -10px + 6px);
+  }
+}
+
+.preloader__inner {
+  position: relative;
+  width: min(560px, 100% - 48px);
+  transition: opacity 400ms ease, transform 600ms var(--ease-out);
+}
+
+.preloader__row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  color: var(--muted);
+  font-size: 11.5px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.preloader__count {
+  margin: 22px 0 16px;
+  font-family: var(--font-display);
+  font-size: clamp(88px, 18vw, 168px);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.06em;
+  font-variant-numeric: tabular-nums;
+}
+
+.preloader__count sup {
+  position: relative;
+  top: 0.45em;
+  margin-left: 0.1em;
+  color: var(--clay);
+  font-size: 0.3em;
+  letter-spacing: 0;
+  vertical-align: top;
+}
+
+.preloader__bar {
+  height: 1px;
+  margin-bottom: 18px;
+  overflow: hidden;
+  background: var(--line-strong);
+}
+
+.preloader__bar i {
+  display: block;
+  height: 100%;
+  background: var(--moss);
+  transform-origin: 0 50%;
+}
+
+.preloader[data-phase='part'] .preloader__sky {
+  opacity: 0;
+}
+
+.preloader[data-phase='part'] .preloader__inner {
+  opacity: 0;
+  transform: scale(0.96);
+}
+
+.preloader[data-phase='part'] .preloader__puff {
+  transform: translate(calc(var(--ox) * 95vmax), calc(var(--oy) * 95vmax)) scale(1.15);
+  transition: transform 1.3s cubic-bezier(0.55, 0, 0.3, 1) var(--d);
+}
+
+@media (max-width: 760px) {
+  .preloader__row span:last-child {
+    display: none;
   }
 }
