@@ -1,25 +1,14 @@
 'use client'
 
 import { usePathname, useRouter } from 'next/navigation'
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 type Phase = 'idle' | 'covering' | 'loading' | 'revealing'
 
 const COVER_MS = 760
 const REVEAL_MS = 1400
 const GIVE_UP_MS = 8000
-const PUFFS = 8
-
-const DIRECTIONS: [number, number][] = [
-  [-1, 0.2],
-  [1, -0.2],
-  [0.3, -1],
-  [-0.3, 1],
-  [-0.8, -0.7],
-  [0.8, 0.7],
-]
-
-const pick = (): [number, number] => DIRECTIONS[Math.floor(Math.random() * DIRECTIONS.length)]
+const PUFFS = 10
 
 /** Same-site page links only: not new tabs, downloads, hashes on this page, query-only changes, or the API. */
 const transitionTarget = (event: MouseEvent): URL | null => {
@@ -38,15 +27,13 @@ const motionAllowed = (): boolean =>
   window.self === window.top && document.documentElement.dataset.motion !== 'calm' && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
 /**
- * Clouds drift in over the page when a link is followed, hold while the next page loads, then drift out another way.
+ * Clouds drift in from the left when a link is followed, hold while the next page loads, then carry on out to the right.
  * Navigation still goes through the App Router, so prefetching and scroll restoration work as before.
  */
 export function PageTransition() {
   const router = useRouter()
   const pathname = usePathname()
   const [phase, setPhase] = useState<Phase>('idle')
-  const [from, setFrom] = useState<[number, number]>([-1, 0.2])
-  const [to, setTo] = useState<[number, number]>([0.3, -1])
   const phaseRef = useRef<Phase>('idle')
   const pathAtStart = useRef<string | null>(null)
   const timers = useRef<number[]>([])
@@ -72,8 +59,6 @@ export function PageTransition() {
       event.preventDefault()
       const href = `${url.pathname}${url.search}${url.hash}`
       router.prefetch(href)
-      setFrom(pick())
-      setTo(pick())
       pathAtStart.current = window.location.pathname
       go('covering')
       later(() => {
@@ -103,11 +88,8 @@ export function PageTransition() {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- reveal only reads refs and setters
   }, [pathname])
 
-  const style = { '--fx': from[0], '--fy': from[1], '--tx': to[0], '--ty': to[1] } as CSSProperties
-
   return (
-    <div className="cloud-cover" data-phase={phase} aria-hidden="true" style={style}>
-      <div className="cloud-cover__sheet" />
+    <div className="cloud-cover" data-phase={phase} aria-hidden="true">
       {Array.from({ length: PUFFS }, (_, index) => (
         <span key={index} className="cloud-cover__puff" />
       ))}

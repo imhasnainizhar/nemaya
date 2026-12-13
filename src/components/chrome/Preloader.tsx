@@ -4,20 +4,24 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 const MIN_MS = 1100
 const PART_MS = 1500
+const PASS_MS = 1700
 const FINISH_MS = 450
 const PUFFS = 10
 const WORDMARK = 'nemaya'
 const MATERIALS = ['Organic cotton', 'European flax', 'Recycled fill', 'Made slow, in small runs']
 
+const SEEN_KEY = 'nemaya:intro-seen'
+
 /**
- * Runs before hydration: skips the intro inside build mode's preview frame and for visitors who ask for less motion.
+ * Runs before hydration. The full intro plays once per visit; later full page loads only sweep the clouds across.
+ * It is skipped entirely inside build mode's preview frame and for visitors who ask for less motion.
  * Marking the element (not removing it) keeps hydration intact.
  */
-const SKIP_SCRIPT = `try{var e=document.getElementById('preloader');if(window.self!==window.top||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='calm'){e.setAttribute('data-skip','')}}catch(_){}`
+const SKIP_SCRIPT = `try{var e=document.getElementById('preloader');if(window.self!==window.top||matchMedia('(prefers-reduced-motion: reduce)').matches||document.documentElement.dataset.motion==='calm'){e.setAttribute('data-skip','')}else if(sessionStorage.getItem('${SEEN_KEY}')){e.setAttribute('data-seen','')}else{sessionStorage.setItem('${SEEN_KEY}','1')}}catch(_){}`
 
 type Phase = 'run' | 'part' | 'gone'
 
-/** The loading screen on every full page load: a sky of drifting clouds that part once the page is ready. */
+/** The first full page load of a visit: a sky of drifting clouds that part once the page is ready. Later loads: a cloud sweep. */
 export function Preloader() {
   const root = useRef<HTMLDivElement>(null)
   const [phase, setPhase] = useState<Phase>('run')
@@ -27,6 +31,10 @@ export function Preloader() {
     if (!root.current || root.current.hasAttribute('data-skip')) {
       setPhase('gone')
       return
+    }
+    if (root.current.hasAttribute('data-seen')) {
+      const timer = window.setTimeout(() => setPhase('gone'), PASS_MS)
+      return () => window.clearTimeout(timer)
     }
     const start = performance.now()
     let loaded = document.readyState === 'complete'
