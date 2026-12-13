@@ -5,14 +5,13 @@ import { z } from 'zod'
 import { blockPresets } from '@/blocks/presets'
 import { BLOCK_SPECS } from '@/blocks/spec'
 import { BuildEditor, type EditorBlock } from '@/components/build/BuildEditor'
-import { getCatalog, getViewer, payloadClient, requestTime } from '@/lib/data'
+import { adminOr404 } from '@/auth/adminGate'
+import { getCatalog, payloadClient, requestTime } from '@/lib/data'
 
 const Search = z.object({ page: z.string().max(80).optional() })
 
 export default async function BuildPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
-  const viewer = await getViewer()
-  if (!viewer) redirect('/sign-in?next=/build')
-  if (viewer.role !== 'admin') notFound()
+  const viewer = await adminOr404()
   if (!(await draftMode()).isEnabled) redirect('/build/enter')
 
   const params = Search.safeParse(await searchParams)

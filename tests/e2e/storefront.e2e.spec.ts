@@ -30,7 +30,10 @@ test('a product goes into the bag once a size is chosen', async ({ page }) => {
   await expect(page.getByRole('button', { name: /^Bag, 1 item$/ })).toBeVisible()
 })
 
-test('build mode is closed to visitors', async ({ page }) => {
-  await page.goto('/build')
-  await expect(page).toHaveURL(/\/sign-in\?next=%2Fbuild|\/sign-in\?next=\/build/)
+test('admin pages are hidden from visitors', async ({ page }) => {
+  for (const path of ['/build', '/build/enter', '/admin', '/admin/login']) {
+    const response = await page.goto(path)
+    expect(response?.status(), path).toBe(404)
+    await expect(page, path).toHaveURL(new RegExp(`${path}$`))
+  }
 })

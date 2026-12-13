@@ -1,5 +1,7 @@
 import type { Payload } from 'payload'
 
+import { roleOnSignIn } from './admins'
+
 import {
   CODE_MAX_ATTEMPTS,
   CODE_RESEND_MS,
@@ -91,7 +93,9 @@ export async function verifyCode(payload: Payload, email: string, code: string, 
   if (claimed.docs.length === 0) return { ok: false, reason: 'expired' }
 
   const existing = await payload.find({ collection: 'users', where: { email: { equals: email } }, limit: 1, depth: 0, overrideAccess: true })
-  const user = existing.docs[0] ?? (await payload.create({ collection: 'users', data: { email, role: 'customer' }, overrideAccess: true }))
+  let user = existing.docs[0] ?? (await payload.create({ collection: 'users', data: { email, role: roleOnSignIn(email, null) ?? 'customer' }, overrideAccess: true }))
+  const role = roleOnSignIn(email, user.role)
+  if (role) user = await payload.update({ collection: 'users', id: user.id, data: { role }, overrideAccess: true })
 
   const sessionToken = newSessionToken()
   const expiresAt = new Date(now.getTime() + SESSION_TTL_MS)

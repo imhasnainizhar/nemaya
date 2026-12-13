@@ -2082,8 +2082,35 @@ input[role='switch']:checked::after {
   z-index: 60;
   left: 50%;
   bottom: 20px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   transform: translateX(-50%);
   animation: pill-in 520ms var(--ease-panel) 400ms both;
+}
+
+.build-pill form {
+  margin: 0;
+}
+
+.build-pill__admin {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--ground);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.2);
+  transition: transform 220ms var(--ease-out);
+}
+
+.build-pill__admin:hover {
+  transform: translateY(-2px);
 }
 
 .build-pill button {
