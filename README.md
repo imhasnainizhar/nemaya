@@ -23,7 +23,7 @@ pnpm dev
 
 Without `RESEND_API_KEY`, sign-in codes are printed to the server log instead of emailed. That fallback is for development only; production refuses to send a code without the key.
 
-To make yourself an admin, set `SEED_ADMIN_EMAIL` before `pnpm seed`, then sign in with that email. The Build mode button appears at the bottom of every page.
+To make yourself an admin, add your email to `ADMIN_EMAILS` and sign in with it. The Build mode and Store admin buttons then appear at the bottom of every page. `/build` and `/admin` answer 404 to everyone else, signed in or not.
 
 ## Environment
 
@@ -34,6 +34,7 @@ To make yourself an admin, set `SEED_ADMIN_EMAIL` before `pnpm seed`, then sign 
 | `BLOB_READ_WRITE_TOKEN` | on Vercel | Media uploads. Vercel's filesystem is read-only. |
 | `RESEND_API_KEY` | production | Sends sign-in codes and order confirmations |
 | `EMAIL_FROM_ADDRESS` | production | Sender address on a domain verified in Resend |
+| `ADMIN_EMAILS` | to have admins | Comma-separated admin emails. Applied at each sign-in: listed emails become admins, admins no longer listed become customers. |
 | `SEED_ADMIN_EMAIL` | seeding | The email that gets the admin role |
 | `STRIPE_SECRET_KEY` | to take payments | Stripe secret key. Leave blank and checkout says payment isn't switched on yet. |
 | `STRIPE_WEBHOOK_SECRET` | to take payments | Signing secret of the Stripe webhook below |
