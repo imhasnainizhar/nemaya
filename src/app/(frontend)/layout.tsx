@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
 import { BagPanel } from '@/components/bag/BagPanel'
@@ -15,6 +15,8 @@ import { isOnSale, newest } from '@/lib/catalog'
 import { BuildPill } from '@/components/build/BuildPill'
 import { PreviewBridge } from '@/components/build/PreviewBridge'
 import { getCatalog, getSettings, getViewer, isPreview, payloadClient } from '@/lib/data'
+import { shareImage } from '@/lib/pageMetadata'
+import { SITE_DESCRIPTION, SITE_TAGLINE, siteUrl } from '@/lib/site'
 import { inter, interTight } from '@/lib/fonts'
 
 import './styles/base.css'
@@ -29,11 +31,21 @@ export const dynamic = 'force-dynamic'
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings()
+  const name = settings.storeName
   return {
-    title: { default: `${settings.storeName} · organic streetwear`, template: `%s · ${settings.storeName}` },
-    description: 'Organic streetwear, made slow in small runs.',
+    metadataBase: siteUrl(),
+    applicationName: name,
+    title: { default: `${name} · ${SITE_TAGLINE.toLowerCase()}`, template: `%s · ${name}` },
+    description: SITE_DESCRIPTION,
+    keywords: ['organic streetwear', 'organic cotton', 'European flax', 'hoodies', 'workwear', 'slow fashion', name],
+    openGraph: { type: 'website', siteName: name, locale: 'en_US', images: [shareImage(name)], title: `${name} · ${SITE_TAGLINE.toLowerCase()}`, description: SITE_DESCRIPTION },
+    twitter: { card: 'summary_large_image', images: [shareImage(name).url], title: `${name} · ${SITE_TAGLINE.toLowerCase()}`, description: SITE_DESCRIPTION },
+    robots: { index: true, follow: true },
+    formatDetection: { telephone: false, address: false, email: false },
   }
 }
+
+export const viewport: Viewport = { themeColor: '#f7f6f3', colorScheme: 'light' }
 
 export default async function StorefrontLayout({ children }: { children: ReactNode }) {
   const preview = await isPreview()

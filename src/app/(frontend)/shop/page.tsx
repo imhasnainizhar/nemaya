@@ -4,8 +4,10 @@ import Link from 'next/link'
 import { ShopBrowser } from '@/components/shop/ShopBrowser'
 import { getCatalog, getSettings } from '@/lib/data'
 import { ShopQuery } from '@/lib/shopQuery'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export const metadata: Metadata = { title: 'Shop all' }
+export const generateMetadata = (): Promise<Metadata> =>
+  pageMetadata({ title: 'Shop all', path: '/shop', description: 'Every piece we make, in organic cotton, flax and recycled fill: hoodies, tees, workwear, outerwear and accessories.' })
 
 export default async function ShopPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const params = await searchParams

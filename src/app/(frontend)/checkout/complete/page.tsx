@@ -6,7 +6,7 @@ import { fulfilCheckoutSession } from '@/lib/checkout'
 import { payloadClient } from '@/lib/data'
 import { getStripe } from '@/lib/stripe'
 
-export const metadata: Metadata = { title: 'Thank you', robots: { index: false } }
+export const metadata: Metadata = { title: 'Thank you', robots: { index: false, follow: false } }
 
 /**
  * Where Stripe sends the shopper after paying. It writes the order too, in case the webhook hasn't arrived yet;

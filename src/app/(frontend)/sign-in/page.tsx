@@ -4,8 +4,9 @@ import { redirect } from 'next/navigation'
 import { SignInFlow } from '@/components/account/SignInFlow'
 import { cutoutOf } from '@/blocks/context'
 import { getCatalog, getViewer } from '@/lib/data'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export const metadata: Metadata = { title: 'Sign in' }
+export const generateMetadata = (): Promise<Metadata> => pageMetadata({ title: 'Sign in', path: '/sign-in', noindex: true })
 
 export default async function SignInPage({ searchParams }: { searchParams: Promise<{ next?: string }> }) {
   const { next } = await searchParams

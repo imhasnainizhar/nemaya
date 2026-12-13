@@ -4,12 +4,13 @@ import { notFound } from 'next/navigation'
 
 import { RenderBlocks } from '@/blocks/RenderBlocks'
 import { getCatalog, getPage, getSettings, isPreview, requestTime } from '@/lib/data'
+import { pageMetadata } from '@/lib/pageMetadata'
 
 type Props = { params: Promise<{ slug: string }> }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const page = await getPage((await params).slug)
-  return page?.kind === 'help' ? { title: page.title } : {}
+  return page?.kind === 'help' ? pageMetadata({ title: page.title, path: `/help/${page.slug}` }) : {}
 }
 
 export default async function HelpPage({ params }: Props) {

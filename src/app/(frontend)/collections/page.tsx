@@ -4,8 +4,10 @@ import type { CSSProperties } from 'react'
 
 import { ArrowIcon } from '@/components/icons'
 import { getCatalog } from '@/lib/data'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export const metadata: Metadata = { title: 'Collections' }
+export const generateMetadata = (): Promise<Metadata> =>
+  pageMetadata({ title: 'Collections', path: '/collections', description: 'Seasonal edits from nemaya, each dyed and cut in a small run.' })
 
 export default async function CollectionsPage() {
   const catalog = await getCatalog()

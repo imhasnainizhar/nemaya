@@ -5,11 +5,12 @@ import Link from 'next/link'
 import { ArrowIcon } from '@/components/icons'
 import { ProductCard } from '@/components/shop/ProductCard'
 import { getCatalog, getSettings } from '@/lib/data'
+import { pageMetadata } from '@/lib/pageMetadata'
 import { ShopQuery, applyFilters } from '@/lib/shopQuery'
 
 export async function generateMetadata({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }): Promise<Metadata> {
   const { q } = ShopQuery.parse(await searchParams)
-  return { title: q ? `Search: ${q}` : 'Search' }
+  return pageMetadata({ title: q ? `Search: ${q}` : 'Search', path: '/search', noindex: true })
 }
 
 export default async function SearchPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {

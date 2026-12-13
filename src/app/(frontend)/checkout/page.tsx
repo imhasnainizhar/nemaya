@@ -3,8 +3,9 @@ import type { Metadata } from 'next'
 import { CheckoutReview } from '@/components/bag/CheckoutReview'
 import { getSettings } from '@/lib/data'
 import { paymentsEnabled } from '@/lib/stripe'
+import { pageMetadata } from '@/lib/pageMetadata'
 
-export const metadata: Metadata = { title: 'Checkout' }
+export const generateMetadata = (): Promise<Metadata> => pageMetadata({ title: 'Checkout', path: '/checkout', noindex: true })
 
 export default async function CheckoutPage() {
   const settings = await getSettings()

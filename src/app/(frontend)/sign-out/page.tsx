@@ -3,7 +3,7 @@ import { redirect } from 'next/navigation'
 
 import { signOut } from '../sign-in/actions'
 
-export const metadata: Metadata = { title: 'Sign out' }
+export const metadata: Metadata = { title: 'Sign out', robots: { index: false, follow: false } }
 
 export default function SignOutPage() {
   async function action() {
