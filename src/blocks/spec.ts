@@ -37,7 +37,7 @@ const LABELS: Record<string, string> = {
 }
 
 const ABOUT: Record<string, { group: BlockGroup; description: string; motion?: string }> = {
-  heroCampaign: { group: 'hero', description: 'One big image with product hotspots', motion: 'Headline rises in; hotspots pulse and open a product card.' },
+  heroCampaign: { group: 'hero', description: 'One big image with product hotspots', motion: 'Headline rises in; hotspots pulse and open a product card. Drag dots here to move them.' },
   heroSlides: { group: 'hero', description: 'Cycles through your collections', motion: 'Background and art cross-fade; titles slide up from a mask.' },
   ticker: { group: 'content', description: 'A slow scrolling line of words' },
   categoryTiles: { group: 'content', description: 'Every category with a thumbnail' },

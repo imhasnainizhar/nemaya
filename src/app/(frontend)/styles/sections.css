@@ -2177,15 +2177,16 @@ html[data-embedded='true'] .look-split__media[data-editable='true'] {
   transform: scale(1.25);
 }
 
-html[data-embedded='true'] .look-split__media[data-editable='true'] .look-spot__dot {
+html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-spot__dot, .hotspots[data-editable='true'] .hotspot__dot) {
   cursor: grab;
+  touch-action: none;
 }
 
-html[data-embedded='true'] .look-split__media[data-editable='true'] .look-spot__dot:active {
+html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-spot__dot, .hotspots[data-editable='true'] .hotspot__dot):active {
   cursor: grabbing;
 }
 
-html[data-embedded='true'] .look-split__media[data-editable='true'] .look-spot__dot span {
+html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-spot__dot, .hotspots[data-editable='true'] .hotspot__dot) span {
   outline: 2px dashed var(--build);
   outline-offset: 6px;
 }

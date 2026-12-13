@@ -8,6 +8,8 @@ import { usePrefersReducedMotion } from '@/components/useMotion'
 import type { ShopEdit, ShopProduct } from '@/lib/catalog'
 import { formatMoney } from '@/lib/money'
 
+import { useSpotDrag, type SpotPosition } from './useSpotDrag'
+
 /** The masthead sits over the hero on the home page; it takes the hero's colours so it stays legible. */
 const useMastheadColours = (ink: string, ground: string) => {
   useEffect(() => {
@@ -99,13 +101,15 @@ export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight }: { sl
   )
 }
 
-type Hotspot = { product: ShopProduct; x: number; y: number }
+type Hotspot = SpotPosition & { product: ShopProduct }
 
-type CampaignProps = { eyebrow: string; headline: string; ctaLabel: string; ctaHref: string; background: string; art: string[]; hotspots: Hotspot[]; currency: string; fullHeight: boolean }
+type CampaignProps = { eyebrow: string; headline: string; ctaLabel: string; ctaHref: string; background: string; art: string[]; hotspots: Hotspot[]; currency: string; fullHeight: boolean; editable: boolean }
 
-export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background, art, hotspots, currency, fullHeight }: CampaignProps) {
+export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background, art, hotspots, currency, fullHeight, editable }: CampaignProps) {
   const [open, setOpen] = useState<number | null>(0)
   const root = useRef<HTMLElement>(null)
+  const layer = useRef<HTMLDivElement>(null)
+  const { positions, handlers, swallowClick } = useSpotDrag(hotspots, editable, layer, () => setOpen(null))
   useMastheadColours('#F7F6F3', '#151412')
 
   useEffect(() => {
@@ -135,12 +139,22 @@ export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background,
         ))}
       </div>
       <div className="hero-campaign__shade" aria-hidden />
-      <div className="hotspots">
-        {hotspots.map(({ product, x, y }, spotIndex) => {
+      <div ref={layer} className="hotspots" data-editable={editable}>
+        {hotspots.map(({ product }, spotIndex) => {
           const expanded = open === spotIndex
+          const { x, y } = positions[spotIndex] ?? { x: 50, y: 50 }
           return (
             <div key={product.id} className="hotspot" data-open={expanded} style={{ left: `${x}%`, top: `${y}%` }}>
-              <button type="button" className="hotspot__dot" aria-label={`Show ${product.title}`} aria-expanded={expanded} onClick={() => setOpen(expanded ? null : spotIndex)}>
+              <button
+                type="button"
+                className="hotspot__dot"
+                aria-label={`Show ${product.title}`}
+                aria-expanded={expanded}
+                onClick={() => {
+                  if (!swallowClick()) setOpen(expanded ? null : spotIndex)
+                }}
+                {...handlers(spotIndex)}
+              >
                 <span />
               </button>
               <Link href={`/products/${product.slug}`} className="hotspot__card" tabIndex={expanded ? 0 : -1} aria-hidden={!expanded}>

@@ -37,6 +37,7 @@ export const HeroCampaign: Block = {
       name: 'hotspots',
       type: 'array',
       maxRows: 5,
+      admin: { description: 'Drag the dots on the preview to move them.' },
       fields: [product(), { name: 'x', type: 'number', min: 0, max: 100, required: true }, { name: 'y', type: 'number', min: 0, max: 100, required: true }],
     },
   ],
