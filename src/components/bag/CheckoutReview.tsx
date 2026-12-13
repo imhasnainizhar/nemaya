@@ -1,16 +1,33 @@
 'use client'
 
 import Link from 'next/link'
+import { useState, useTransition } from 'react'
 
+import { startCheckout } from '@/app/(frontend)/checkout/actions'
+import { ArrowIcon } from '@/components/icons'
 import { formatMoney } from '@/lib/money'
+import { shippingFor } from '@/lib/orders'
 
 import { lineKey, useBag } from './BagProvider'
 
-type Props = { currency: string; freeShippingFrom: number; shippingFee: number }
+type Props = { currency: string; freeShippingFrom: number; shippingFee: number; paymentsEnabled: boolean }
 
-export function CheckoutReview({ currency, freeShippingFrom, shippingFee }: Props) {
+export function CheckoutReview({ currency, freeShippingFrom, shippingFee, paymentsEnabled }: Props) {
   const { lines, subtotal, count } = useBag()
-  const shipping = subtotal >= freeShippingFrom || subtotal === 0 ? 0 : shippingFee
+  const shipping = shippingFor(subtotal, { freeShippingFrom, shippingFee })
+  const [pending, startTransition] = useTransition()
+  const [error, setError] = useState<{ message: string; problems: string[] } | null>(null)
+
+  const pay = () =>
+    startTransition(async () => {
+      setError(null)
+      const result = await startCheckout(lines.map(({ productId, colour, size, quantity }) => ({ productId, colour, size, quantity })))
+      if (result.ok) {
+        window.location.assign(result.url)
+        return
+      }
+      setError({ message: result.message, problems: result.problems ?? [] })
+    })
 
   return (
     <div className="page-width checkout">
@@ -57,9 +74,30 @@ export function CheckoutReview({ currency, freeShippingFrom, shippingFee }: Prop
                 <dd>{formatMoney(subtotal + shipping, currency)}</dd>
               </div>
             </dl>
-            <p className="checkout__notice" role="note">
-              Online payment is not switched on for this store yet, so orders can&apos;t be placed here. Your bag is saved on this device.
-            </p>
+            {error ? (
+              <div className="checkout__error" role="alert">
+                <p>{error.message}</p>
+                {error.problems.length > 0 ? (
+                  <ul>
+                    {error.problems.map((problem) => (
+                      <li key={problem}>{problem}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
+            {paymentsEnabled ? (
+              <>
+                <button type="button" className="btn btn--dark checkout__pay" onClick={pay} disabled={pending} aria-busy={pending}>
+                  {pending ? 'Opening secure payment…' : 'Pay securely'} {pending ? null : <ArrowIcon size={18} />}
+                </button>
+                <p className="checkout__fine">You&apos;ll enter your card and delivery address on Stripe&apos;s secure page.</p>
+              </>
+            ) : (
+              <p className="checkout__notice" role="note">
+                Online payment is not switched on for this store yet, so orders can&apos;t be placed here. Your bag is saved on this device.
+              </p>
+            )}
             <Link href="/shop" className="btn btn--outline">
               Keep shopping
             </Link>
