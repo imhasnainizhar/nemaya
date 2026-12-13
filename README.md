@@ -32,9 +32,21 @@ To make yourself an admin, set `SEED_ADMIN_EMAIL` before `pnpm seed`, then sign 
 | `DATABASE_URL` | always | Postgres connection string (Neon's pooled URL on Vercel) |
 | `PAYLOAD_SECRET` | always | Signs Payload tokens and keys the sign-in code and session hashes. At least 32 characters. |
 | `BLOB_READ_WRITE_TOKEN` | on Vercel | Media uploads. Vercel's filesystem is read-only. |
-| `RESEND_API_KEY` | production | Sends sign-in codes |
+| `RESEND_API_KEY` | production | Sends sign-in codes and order confirmations |
 | `EMAIL_FROM_ADDRESS` | production | Sender address on a domain verified in Resend |
 | `SEED_ADMIN_EMAIL` | seeding | The email that gets the admin role |
+| `STRIPE_SECRET_KEY` | to take payments | Stripe secret key. Leave blank and checkout says payment isn't switched on yet. |
+| `STRIPE_WEBHOOK_SECRET` | to take payments | Signing secret of the Stripe webhook below |
+
+## Orders and payments
+
+Checkout prices the bag again from the database (the browser's prices are ignored), checks sizes and stock, then opens Stripe Checkout, which collects the card, email and delivery address. The order is written when Stripe confirms payment: by the webhook at `/webhooks/stripe` (send it `checkout.session.completed` and `checkout.session.async_payment_succeeded`) or by the page Stripe returns the shopper to, whichever comes first. Each Stripe session makes one order, however many times either runs.
+
+- **Guests** can check out; their email becomes a customer account they sign in to later.
+- **Stock** is counted only for products with stock rows. Paid orders count it down under a row lock, mark a size sold out once every colour of it is gone, and flag the order if two shoppers bought the last piece at once.
+- **Ships to** in site settings limits the countries Stripe accepts addresses from.
+
+To try it locally, use Stripe test keys and forward webhooks with `stripe listen --forward-to localhost:3000/webhooks/stripe`.
 
 ## Changing the schema
 
