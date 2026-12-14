@@ -11,6 +11,7 @@ import { PageTransition } from '@/components/chrome/PageTransition'
 import { Preloader } from '@/components/chrome/Preloader'
 import { RootAttributes } from '@/components/chrome/RootAttributes'
 import { SearchDialog } from '@/components/chrome/SearchDialog'
+import { SmoothScroll } from '@/components/chrome/SmoothScroll'
 import { isOnSale, newest } from '@/lib/catalog'
 import { BuildPill } from '@/components/build/BuildPill'
 import { PreviewBridge } from '@/components/build/PreviewBridge'
@@ -19,6 +20,7 @@ import { shareImage } from '@/lib/pageMetadata'
 import { SITE_DESCRIPTION, SITE_TAGLINE, siteUrl } from '@/lib/site'
 import { inter, interTight } from '@/lib/fonts'
 
+import 'lenis/dist/lenis.css'
 import './styles/base.css'
 import './styles/chrome.css'
 import './styles/shop.css'
@@ -74,6 +76,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
     <html lang="en" className={`${inter.variable} ${interTight.variable}`} data-motion={settings.motion} data-style={settings.style} data-gaps={gaps}>
       <body>
         <RootAttributes motion={settings.motion} style={settings.style} gaps={gaps} />
+        <SmoothScroll />
         <Preloader />
         <PageTransition />
         <a href="#main" className="skip-link">
