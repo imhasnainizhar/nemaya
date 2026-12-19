@@ -312,7 +312,7 @@
   width: 250px;
   padding: 10px;
   border-radius: 16px;
-  background: #f7f6f3;
+  background: var(--ground);
   color: var(--ink);
   text-decoration: none;
   box-shadow: 0 16px 40px rgba(21, 20, 18, 0.25);
@@ -506,11 +506,11 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  border-top: 1px solid #d6d2ca;
+  border-top: 1px solid var(--line-strong);
 }
 
 .cat-tiles__list li {
-  border-bottom: 1px solid #d6d2ca;
+  border-bottom: 1px solid var(--line-strong);
 }
 
 .cat-row {
@@ -899,7 +899,7 @@
   gap: 12px;
   padding: 16px 20px;
   border-radius: 18px;
-  background: rgba(247, 246, 243, 0.92);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
   backdrop-filter: blur(8px);
   transition: transform 500ms var(--ease-out);
 }
@@ -1681,7 +1681,7 @@
   margin: 0;
   max-width: 420px;
   font-size: 17px;
-  color: #4f4b44;
+  color: var(--body);
 }
 
 .dye__steps {
@@ -1756,7 +1756,7 @@
   left: 18px;
   padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(247, 246, 243, 0.92);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
   font-size: 13px;
   font-weight: 500;
 }
@@ -1830,7 +1830,7 @@
 /* ---------- 6. reviews ---------- */
 .reviews {
   padding: 64px 0;
-  background: #f1efea;
+  background: var(--wash);
 }
 
 .reviews__eyebrow {
@@ -1870,7 +1870,7 @@
   gap: 12px;
   border: 1px solid var(--line);
   border-radius: 22px;
-  background: #fff;
+  background: var(--surface);
   white-space: normal;
 }
 
@@ -2200,7 +2200,7 @@ html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-sp
   width: 240px;
   padding: 10px;
   border-radius: 16px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   box-shadow: 0 18px 44px rgba(21, 20, 18, 0.22);
   transform-origin: left center;

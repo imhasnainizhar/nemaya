@@ -11,6 +11,12 @@
   --moss-dark: #2f3624;
   --clay: #b5643c;
   --rust: #8e4a2b;
+  --surface: #fff;
+  --body: #4f4b44;
+  --band: #151412;
+  --danger: #9a3b1e;
+  --danger-wash: #f5e2d7;
+  --ok-wash: #dde3d2;
   --build: #2558e8;
   --font-body: var(--font-inter), system-ui, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
@@ -231,7 +237,7 @@ img {
   padding: 0 18px;
   border: 1px solid var(--line-strong);
   border-radius: 14px;
-  background: #fff;
+  background: var(--surface);
   font-weight: 400;
   transition:
     border-color 200ms ease,

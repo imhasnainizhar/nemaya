@@ -7,9 +7,11 @@ import { useEffect, useState } from 'react'
 import { useBag } from '@/components/bag/BagProvider'
 import { MenuIcon, SearchIcon, UserIcon } from '@/components/icons'
 
-type Props = { storeName: string; announcement: string; transparentOnHome: boolean; signedIn: boolean }
+type Logo = { url: string; alt: string; width: number | null; height: number | null }
 
-export function Header({ storeName, announcement, transparentOnHome, signedIn }: Props) {
+type Props = { storeName: string; logo: Logo | null; announcement: string; transparentOnHome: boolean; signedIn: boolean }
+
+export function Header({ storeName, logo, announcement, transparentOnHome, signedIn }: Props) {
   const pathname = usePathname()
   const { count, openPanel, panel } = useBag()
   const [atTop, setAtTop] = useState(true)
@@ -68,7 +70,8 @@ export function Header({ storeName, announcement, transparentOnHome, signedIn }:
           </Link>
         </nav>
         <Link href="/" className="wordmark" aria-label={`${storeName}, home`}>
-          {storeName}
+          {/* eslint-disable-next-line @next/next/no-img-element -- an uploaded file of any size, shown at a fixed height */}
+          {logo ? <img src={logo.url} alt="" className="wordmark__logo" width={logo.width ?? undefined} height={logo.height ?? undefined} /> : storeName}
         </Link>
         <div className="site-header__side site-header__side--end">
           <button type="button" className="icon-btn" aria-label="Search" aria-expanded={panel === 'search'} onClick={() => openPanel('search')}>

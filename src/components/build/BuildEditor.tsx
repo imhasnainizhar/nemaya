@@ -30,6 +30,20 @@ type Draft = { layout: EditorBlock[]; settings: BuildSettings }
 type Status = { kind: 'saved' | 'saving' | 'unsaved' | 'error'; message?: string }
 type Selection = { kind: 'block'; id: string } | { kind: 'site' }
 
+const THEMES: { value: BuildSettings['theme']; label: string }[] = [
+  { value: 'organic', label: 'Organic' },
+  { value: 'black', label: 'Black' },
+  { value: 'white', label: 'White' },
+  { value: 'forest', label: 'Forest' },
+  { value: 'mars', label: 'Mars' },
+]
+
+const NAV_LAYOUTS: { value: BuildSettings['navLayout']; label: string }[] = [
+  { value: 'classic', label: 'Classic' },
+  { value: 'floating', label: 'Floating' },
+  { value: 'dock', label: 'Dock' },
+]
+
 const GROUP_LABEL: Record<BlockGroup, string> = { hero: 'Heroes', content: 'Content', motion: 'Motion' }
 const HERO_SWAP: Record<string, string> = { heroCampaign: 'heroSlides', heroSlides: 'heroCampaign' }
 const SUB_FIELDS = ['headline', 'heading', 'title', 'lineOne']
@@ -565,6 +579,27 @@ export function BuildEditor({ page, pages, initialLayout, initialSettings, initi
                   <option value="EUR">EUR €</option>
                 </select>
               </label>
+              <fieldset className="b-fieldset">
+                <legend className="b-label">Colour scheme</legend>
+                <div className="b-segment" style={{ gridTemplateColumns: 'repeat(5, minmax(0, 1fr))' }}>
+                  {THEMES.map((theme) => (
+                    <button key={theme.value} type="button" aria-pressed={draft.settings.theme === theme.value} onClick={() => setSettings('theme', theme.value)}>
+                      {theme.label}
+                    </button>
+                  ))}
+                </div>
+              </fieldset>
+              <fieldset className="b-fieldset">
+                <legend className="b-label">Navigation on desktop</legend>
+                <div className="b-segment" style={{ gridTemplateColumns: 'repeat(3, minmax(0, 1fr))' }}>
+                  {NAV_LAYOUTS.map((layout) => (
+                    <button key={layout.value} type="button" aria-pressed={draft.settings.navLayout === layout.value} onClick={() => setSettings('navLayout', layout.value)}>
+                      {layout.label}
+                    </button>
+                  ))}
+                </div>
+                <span className="b-hint">Phones and tablets always use the classic bar.</span>
+              </fieldset>
               <label className="b-switch-row">
                 <span>
                   <span className="b-label">See-through nav on Home</span>

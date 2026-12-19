@@ -26,6 +26,8 @@ const Settings = z.object({
   motion: z.enum(['full', 'calm']),
   style: z.enum(['modern', 'minimal']),
   minimalGaps: z.boolean(),
+  theme: z.enum(['organic', 'black', 'white', 'forest', 'mars']),
+  navLayout: z.enum(['classic', 'floating', 'dock']),
 })
 
 export type BuildSettings = z.infer<typeof Settings>
@@ -114,6 +116,10 @@ export async function publishDrafts(slug: string): Promise<SaveResult> {
         currency: settings.currency,
         transparentNav: settings.transparentNav,
         motion: settings.motion,
+        style: settings.style,
+        minimalGaps: settings.minimalGaps,
+        theme: settings.theme,
+        navLayout: settings.navLayout,
         _status: 'published',
       },
       depth: 0,

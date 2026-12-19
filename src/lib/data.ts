@@ -28,7 +28,7 @@ export const isPreview = cache(async (): Promise<boolean> => {
 
 export const getSettings = cache(async (draft = false): Promise<SiteSetting> => {
   const payload = await payloadClient()
-  return payload.findGlobal({ slug: 'site-settings', draft, depth: 0, overrideAccess: draft })
+  return payload.findGlobal({ slug: 'site-settings', draft, depth: 1, overrideAccess: draft })
 })
 
 export const getCatalog = cache(async (): Promise<Catalog> => {

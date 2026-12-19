@@ -64,7 +64,7 @@
   place-items: center;
   border: 1px solid var(--line-strong);
   border-radius: 999px;
-  background: #fff;
+  background: var(--surface);
   color: var(--ink);
   transition:
     opacity 220ms ease,
@@ -94,7 +94,7 @@
   padding: 24px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
 }
 
 .card-box h2 {
@@ -112,7 +112,7 @@
   min-height: 20px;
   margin: 0;
   font-size: 14px;
-  color: #9a3b1e;
+  color: var(--danger);
 }
 
 .form-error[data-tone='ok'] {
@@ -523,7 +523,7 @@ input[role='switch']:checked::after {
 
 .swatch-chip[aria-pressed='true'] {
   border-color: var(--ink);
-  background: #fff;
+  background: var(--surface);
 }
 
 .size-grid {
@@ -637,7 +637,7 @@ input[role='switch']:checked::after {
   height: 48px;
   border: 0;
   border-radius: 999px;
-  background: rgba(247, 246, 243, 0.92);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
   display: grid;
   place-items: center;
   transform: translateY(-50%);
@@ -666,7 +666,7 @@ input[role='switch']:checked::after {
   right: 16px;
   padding: 4px 12px;
   border-radius: 999px;
-  background: rgba(247, 246, 243, 0.92);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
   font-size: 13px;
   font-variant-numeric: tabular-nums;
 }
@@ -739,7 +739,7 @@ input[role='switch']:checked::after {
 .pdp__save {
   padding: 3px 10px;
   border-radius: 999px;
-  background: #f5e2d7;
+  background: var(--danger-wash);
   color: var(--rust);
   font-size: 13px;
 }
@@ -747,7 +747,7 @@ input[role='switch']:checked::after {
 .pdp__description {
   margin: 0;
   max-width: 480px;
-  color: #4f4b44;
+  color: var(--body);
 }
 
 .pdp__group {
@@ -795,7 +795,7 @@ input[role='switch']:checked::after {
   min-height: 20px;
   margin: 8px 0 0;
   font-size: 14px;
-  color: #9a3b1e;
+  color: var(--danger);
   opacity: 0;
   transform: translateY(-4px);
   transition:
@@ -1504,7 +1504,7 @@ input[role='switch']:checked::after {
   padding: 48px 24px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   text-align: center;
 }
 
@@ -1540,7 +1540,7 @@ input[role='switch']:checked::after {
   padding: 20px;
   border: 1px solid var(--line);
   border-radius: 20px;
-  background: #fff;
+  background: var(--surface);
   text-align: left;
   transition:
     border-color 260ms ease,
@@ -1561,7 +1561,7 @@ input[role='switch']:checked::after {
   height: 70px;
   margin-right: -12px;
   object-fit: cover;
-  border: 2px solid #fff;
+  border: 2px solid var(--surface);
   border-radius: 10px;
   background: var(--tile);
 }
@@ -1618,12 +1618,12 @@ input[role='switch']:checked::after {
 }
 
 .status-chip[data-status='shipped'] {
-  background: #f5e2d7;
+  background: var(--danger-wash);
   color: var(--rust);
 }
 
 .status-chip[data-status='delivered'] {
-  background: #dde3d2;
+  background: var(--ok-wash);
   color: var(--moss-dark);
 }
 
@@ -1672,7 +1672,7 @@ input[role='switch']:checked::after {
   place-items: center;
   border: 0;
   border-radius: 999px;
-  background: rgba(247, 246, 243, 0.92);
+  background: color-mix(in srgb, var(--ground) 92%, transparent);
   color: var(--clay);
 }
 
@@ -1709,7 +1709,7 @@ input[role='switch']:checked::after {
 }
 
 .account__save span[data-state='error'] {
-  color: #9a3b1e;
+  color: var(--danger);
 }
 
 .switch-row {
@@ -1938,7 +1938,7 @@ input[role='switch']:checked::after {
 }
 
 .order-ship span:last-child {
-  color: #4f4b44;
+  color: var(--body);
 }
 
 .order-sheet__foot {
@@ -1985,7 +1985,7 @@ input[role='switch']:checked::after {
   border-radius: 14px;
   background: var(--wash);
   font-size: 14px;
-  color: #4f4b44;
+  color: var(--body);
 }
 
 .checkout__pay {
@@ -2072,7 +2072,7 @@ input[role='switch']:checked::after {
   margin: 0 0 14px;
   font-size: 17px;
   line-height: 1.6;
-  color: #4f4b44;
+  color: var(--body);
 }
 
 /* Build mode: the admin pill and the preview iframe's section outlines */
@@ -2087,10 +2087,6 @@ input[role='switch']:checked::after {
   gap: 8px;
   transform: translateX(-50%);
   animation: pill-in 520ms var(--ease-panel) 400ms both;
-}
-
-.build-pill form {
-  margin: 0;
 }
 
 .build-pill__admin {
@@ -2113,8 +2109,9 @@ input[role='switch']:checked::after {
   transform: translateY(-2px);
 }
 
-.build-pill button {
+.build-pill__edit {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   gap: 8px;
   min-height: 44px;
@@ -2131,7 +2128,7 @@ input[role='switch']:checked::after {
     box-shadow 220ms var(--ease-out);
 }
 
-.build-pill button:hover {
+.build-pill__edit:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 36px rgb(37 88 232 / 0.4);
 }

@@ -1410,7 +1410,32 @@ export interface SiteSetting {
    */
   style: 'modern' | 'minimal';
   minimalGaps?: boolean | null;
+  theme: 'organic' | 'black' | 'white' | 'forest' | 'mars';
+  /**
+   * Phones and tablets always use the classic bar.
+   */
+  navLayout: 'classic' | 'floating' | 'dock';
   transparentNav?: boolean | null;
+  /**
+   * Shown in place of the store name in the header. A wide image with a transparent background works best.
+   */
+  logo?: (number | null) | Media;
+  /**
+   * The small icon in browser tabs. A square PNG, at least 64 by 64.
+   */
+  favicon?: (number | null) | Media;
+  /**
+   * Leave blank to use the store name and tagline.
+   */
+  metaTitle?: string | null;
+  /**
+   * Leave blank to use the default description.
+   */
+  metaDescription?: string | null;
+  /**
+   * Shown when a link is shared. 1200 by 630 works best. Leave blank for the generated one.
+   */
+  ogImage?: (number | null) | Media;
   motion: 'full' | 'calm';
   _status?: ('draft' | 'published') | null;
   updatedAt?: string | null;
@@ -1429,7 +1454,14 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   currency?: T;
   style?: T;
   minimalGaps?: T;
+  theme?: T;
+  navLayout?: T;
   transparentNav?: T;
+  logo?: T;
+  favicon?: T;
+  metaTitle?: T;
+  metaDescription?: T;
+  ogImage?: T;
   motion?: T;
   _status?: T;
   updatedAt?: T;

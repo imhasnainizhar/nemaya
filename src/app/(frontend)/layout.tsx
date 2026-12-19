@@ -16,9 +16,11 @@ import { isOnSale, newest } from '@/lib/catalog'
 import { BuildPill } from '@/components/build/BuildPill'
 import { PreviewBridge } from '@/components/build/PreviewBridge'
 import { getCatalog, getSettings, getViewer, isPreview, payloadClient } from '@/lib/data'
+import { uploaded } from '@/lib/media'
 import { shareImage } from '@/lib/pageMetadata'
 import { SITE_DESCRIPTION, SITE_TAGLINE, siteUrl } from '@/lib/site'
 import { inter, interTight } from '@/lib/fonts'
+import type { SiteSetting } from '@/payload-types'
 
 import 'lenis/dist/lenis.css'
 import './styles/base.css'
@@ -26,6 +28,8 @@ import './styles/chrome.css'
 import './styles/shop.css'
 import './styles/sections.css'
 import './styles/interactions.css'
+import './styles/themes.css'
+import './styles/nav.css'
 
 
 // Every page reads the session cookie (admin tools, draft preview), so nothing here can be prerendered.
@@ -34,20 +38,35 @@ export const dynamic = 'force-dynamic'
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSettings()
   const name = settings.storeName
+  const title = settings.metaTitle?.trim() || `${name} · ${SITE_TAGLINE.toLowerCase()}`
+  const description = settings.metaDescription?.trim() || SITE_DESCRIPTION
+  const image = shareImage(settings)
+  const favicon = uploaded(settings.favicon)
   return {
     metadataBase: siteUrl(),
     applicationName: name,
-    title: { default: `${name} · ${SITE_TAGLINE.toLowerCase()}`, template: `%s · ${name}` },
-    description: SITE_DESCRIPTION,
+    title: { default: title, template: `%s · ${name}` },
+    description,
     keywords: ['organic streetwear', 'organic cotton', 'European flax', 'hoodies', 'workwear', 'slow fashion', name],
-    openGraph: { type: 'website', siteName: name, locale: 'en_US', images: [shareImage(name)], title: `${name} · ${SITE_TAGLINE.toLowerCase()}`, description: SITE_DESCRIPTION },
-    twitter: { card: 'summary_large_image', images: [shareImage(name).url], title: `${name} · ${SITE_TAGLINE.toLowerCase()}`, description: SITE_DESCRIPTION },
+    icons: favicon?.url ? { icon: favicon.url, apple: favicon.url } : { icon: '/icon', apple: '/apple-icon' },
+    openGraph: { type: 'website', siteName: name, locale: 'en_US', images: [image], title, description },
+    twitter: { card: 'summary_large_image', images: [image.url], title, description },
     robots: { index: true, follow: true },
     formatDetection: { telephone: false, address: false, email: false },
   }
 }
 
-export const viewport: Viewport = { themeColor: '#f7f6f3', colorScheme: 'light' }
+const THEME_COLOUR = { organic: '#f7f6f3', white: '#ffffff', black: '#0b0b0a', forest: '#0f2118', mars: '#1d0e0a' } as const
+
+export async function generateViewport(): Promise<Viewport> {
+  const { theme } = await getSettings()
+  return { themeColor: THEME_COLOUR[theme], colorScheme: theme === 'organic' || theme === 'white' ? 'light' : 'dark' }
+}
+
+const logoOf = (value: SiteSetting['logo']) => {
+  const logo = uploaded(value)
+  return logo?.url ? { url: logo.url, alt: logo.alt, width: logo.width ?? null, height: logo.height ?? null } : null
+}
 
 export default async function StorefrontLayout({ children }: { children: ReactNode }) {
   const preview = await isPreview()
@@ -73,9 +92,9 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
   const gaps = settings.style === 'minimal' && !settings.minimalGaps ? 'none' : 'keep'
 
   return (
-    <html lang="en" className={`${inter.variable} ${interTight.variable}`} data-motion={settings.motion} data-style={settings.style} data-gaps={gaps}>
+    <html lang="en" className={`${inter.variable} ${interTight.variable}`} data-motion={settings.motion} data-style={settings.style} data-gaps={gaps} data-theme={settings.theme} data-nav={settings.navLayout}>
       <body>
-        <RootAttributes motion={settings.motion} style={settings.style} gaps={gaps} />
+        <RootAttributes motion={settings.motion} style={settings.style} gaps={gaps} theme={settings.theme} nav={settings.navLayout} />
         <SmoothScroll />
         <Preloader />
         <PageTransition />
@@ -83,7 +102,7 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
           Skip to content
         </a>
         <BagProvider>
-          <Header storeName={settings.storeName} announcement={settings.announcement ?? ''} transparentOnHome={Boolean(settings.transparentNav)} signedIn={Boolean(viewer)} />
+          <Header storeName={settings.storeName} logo={logoOf(settings.logo)} announcement={settings.announcement ?? ''} transparentOnHome={Boolean(settings.transparentNav)} signedIn={Boolean(viewer)} />
           <main id="main">{children}</main>
           <FooterGate>
             <Footer storeName={settings.storeName} categories={catalog.categories} help={help.docs.map((doc) => ({ slug: doc.slug, title: doc.title }))} />

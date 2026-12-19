@@ -1,0 +1,98 @@
+/* Colour schemes. `organic` is the default set of variables in base.css; each block below swaps them. */
+
+html[data-theme='black'] {
+  color-scheme: dark;
+  --ground: #0b0b0a;
+  --ink: #f3f1ec;
+  --muted: #a09b92;
+  --faint: #6f6b64;
+  --line: #262522;
+  --line-strong: #3a3935;
+  --tile: #1a1917;
+  --wash: #141413;
+  --moss: #6b8a4a;
+  --moss-dark: #34421f;
+  --clay: #d98a5f;
+  --rust: #c46b43;
+  --surface: #161614;
+  --body: #c9c5bc;
+  --band: #171715;
+  --danger: #f08a68;
+  --danger-wash: #3a1f16;
+  --ok-wash: #26301c;
+}
+
+html[data-theme='white'] {
+  color-scheme: light;
+  --ground: #ffffff;
+  --ink: #0a0a0a;
+  --muted: #6b6b6b;
+  --faint: #a3a3a3;
+  --line: #ebebeb;
+  --line-strong: #d4d4d4;
+  --tile: #f2f2f2;
+  --wash: #f7f7f7;
+  --moss: #2b2b2b;
+  --moss-dark: #000000;
+  --clay: #e5472e;
+  --rust: #b93720;
+  --surface: #ffffff;
+  --body: #444444;
+  --band: #0a0a0a;
+  --danger: #b3261e;
+  --danger-wash: #fde8e5;
+  --ok-wash: #e6f2e6;
+}
+
+html[data-theme='forest'] {
+  color-scheme: dark;
+  --ground: #0f2118;
+  --ink: #e9f0e4;
+  --muted: #9bb09f;
+  --faint: #6c8472;
+  --line: #1f3a2c;
+  --line-strong: #2e4f3d;
+  --tile: #173225;
+  --wash: #132a1e;
+  --moss: #3f8f57;
+  --moss-dark: #1a4d31;
+  --clay: #d6b25e;
+  --rust: #b8923f;
+  --surface: #163023;
+  --body: #c3d3c4;
+  --band: #0a160f;
+  --danger: #f09a7e;
+  --danger-wash: #3a2218;
+  --ok-wash: #1d4030;
+}
+
+html[data-theme='mars'] {
+  color-scheme: dark;
+  --ground: #1d0e0a;
+  --ink: #f7e4d6;
+  --muted: #c0998a;
+  --faint: #8a6a5e;
+  --line: #3a1d15;
+  --line-strong: #52291e;
+  --tile: #2b1610;
+  --wash: #25120d;
+  --moss: #c24a22;
+  --moss-dark: #7a2810;
+  --clay: #f0a070;
+  --rust: #e07a4a;
+  --surface: #2a140e;
+  --body: #dcc0b2;
+  --band: #120806;
+  --danger: #ffa27f;
+  --danger-wash: #4a1f12;
+  --ok-wash: #3a2a14;
+}
+
+/* On the dark schemes --ink is the light colour, so text that sits on the accent needs its own. */
+html:is([data-theme='black'], [data-theme='forest'], [data-theme='mars']) .btn--dark:hover {
+  color: #fff;
+}
+
+html:is([data-theme='black'], [data-theme='forest'], [data-theme='mars']) :is(.site-footer, .announce) {
+  border-top: 1px solid var(--line);
+}
