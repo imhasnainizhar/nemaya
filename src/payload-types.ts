@@ -559,6 +559,11 @@ export interface ImageBandBlock {
 export interface NewInBlock {
   heading: string;
   limit?: number | null;
+  layout?: ('swiper' | 'grid') | null;
+  /**
+   * Off: cards slide out past the page edge to the screen edge. On: they are cut off at the page edge. Swiper only.
+   */
+  clipOverflow?: boolean | null;
   /**
    * Hide this section on the live site.
    */
@@ -1306,6 +1311,8 @@ export interface ImageBandBlockSelect<T extends boolean = true> {
 export interface NewInBlockSelect<T extends boolean = true> {
   heading?: T;
   limit?: T;
+  layout?: T;
+  clipOverflow?: T;
   hidden?: T;
   id?: T;
   blockName?: T;

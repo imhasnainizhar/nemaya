@@ -113,9 +113,28 @@ export function ImageBand({ eyebrow, heading, body, edit, art }: { eyebrow: stri
   )
 }
 
-export function NewIn({ heading, products, currency }: { heading: string; products: ShopProduct[]; currency: string }) {
+export function NewIn({ heading, products, currency, layout = 'swiper', clip = false }: { heading: string; products: ShopProduct[]; currency: string; layout?: 'swiper' | 'grid'; clip?: boolean }) {
+  if (layout === 'grid') {
+    return (
+      <section className="page-width new-in" aria-labelledby="new-in-title">
+        <div className="section-head">
+          <h2 id="new-in-title" className="display section-title reveal">
+            {heading}
+          </h2>
+          <Link href="/shop?sort=newest" className="rail__all">
+            Shop new in
+          </Link>
+        </div>
+        <div className="grid grid--four new-in__grid">
+          {products.map((product, index) => (
+            <ProductCard key={product.id} product={product} currency={currency} index={index} />
+          ))}
+        </div>
+      </section>
+    )
+  }
   return (
-    <section className="page-width new-in" aria-labelledby="new-in-title">
+    <section className="page-width new-in" aria-labelledby="new-in-title" data-clip={clip}>
       <Rail title={heading} titleId="new-in-title" viewAll={{ href: '/shop?sort=newest', label: 'Shop new in' }}>
         {products.map((product, index) => (
           <div key={product.id} className="rail__item" role="listitem">

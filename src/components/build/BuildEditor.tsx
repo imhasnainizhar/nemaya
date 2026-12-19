@@ -360,6 +360,7 @@ export function BuildEditor({ page, pages, initialLayout, initialSettings, initi
         </div>
         <div className="b-top__end">
           <span className="b-status" role="status" data-kind={status.kind}>
+            <span className="b-status__dot" aria-hidden />
             {statusText}
           </span>
           <button type="button" className="b-exit" onClick={exit} disabled={leaving}>

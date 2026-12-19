@@ -33,6 +33,8 @@ const LABELS: Record<string, string> = {
   x: 'Across (%)',
   y: 'Down (%)',
   limit: 'How many',
+  layout: 'Show as',
+  clipOverflow: 'Clip swiper at the page edge',
   thanks: 'Message after sending',
   ink: 'Text colour',
 }
@@ -43,7 +45,7 @@ const ABOUT: Record<string, { group: BlockGroup; description: string; motion?: s
   ticker: { group: 'content', description: 'A slow scrolling line of words' },
   categoryTiles: { group: 'content', description: 'Every category with a thumbnail' },
   imageBand: { group: 'content', description: 'A full-width colour band for one collection' },
-  newIn: { group: 'content', description: 'The newest pieces in a swipeable row' },
+  newIn: { group: 'content', description: 'The newest pieces as a swiper or a grid' },
   collectionsFeature: { group: 'content', description: 'Collection cards that stack as you scroll' },
   lookbook: { group: 'content', description: 'Tall product images with captions' },
   shopTheLook: { group: 'content', description: 'One image with dots that open product cards', motion: 'Dots pulse; cards pop open beside them. Drag dots here to move them.' },

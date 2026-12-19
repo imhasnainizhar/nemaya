@@ -67,7 +67,7 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
       return <ImageBand eyebrow={block.eyebrow ?? ''} heading={block.heading} body={block.body ?? ''} edit={edit ?? null} art={edit ? editArt(ctx, edit, 3) : []} />
     }
     case 'newIn':
-      return <NewIn heading={block.heading} products={[...ctx.catalog.products].sort((a, b) => b.releasedAt.localeCompare(a.releasedAt)).slice(0, block.limit ?? 8)} currency={ctx.currency} />
+      return <NewIn heading={block.heading} products={[...ctx.catalog.products].sort((a, b) => b.releasedAt.localeCompare(a.releasedAt)).slice(0, block.limit ?? 8)} currency={ctx.currency} layout={block.layout === 'grid' ? 'grid' : 'swiper'} clip={block.clipOverflow ?? false} />
     case 'collectionsFeature':
       return <CollectionsFeature heading={block.heading} edits={featureEdits(ctx, block.edits)} />
     case 'lookbook':

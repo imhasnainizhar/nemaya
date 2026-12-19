@@ -737,6 +737,13 @@
   overscroll-behavior-x: contain;
 }
 
+.new-in[data-clip='true'] .rail {
+  margin-right: 0;
+  padding-right: 0;
+  overflow-x: auto;
+  clip-path: inset(0);
+}
+
 .rail__item {
   flex: 0 0 min(316px, 72vw);
   scroll-snap-align: start;
