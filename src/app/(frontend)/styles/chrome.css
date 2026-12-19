@@ -1385,3 +1385,11 @@
     max-height: calc(88dvh - 8px);
   }
 }
+
+.wordmark__logo {
+  display: block;
+  height: 30px;
+  width: auto;
+  max-width: 200px;
+  object-fit: contain;
+}

@@ -2,12 +2,19 @@ import 'server-only'
 
 import type { Metadata } from 'next'
 
+import type { SiteSetting } from '@/payload-types'
+
 import { getSettings } from './data'
+import { uploaded } from './media'
 import { OG_SIZE } from './og'
 import { SITE_TAGLINE } from './site'
 
-/** The brand share image, for pages without their own opengraph-image file. */
-export const shareImage = (storeName: string) => ({ url: '/og', ...OG_SIZE, alt: `${storeName}, ${SITE_TAGLINE.toLowerCase()}` })
+/** The share image: the one uploaded in settings, else the generated brand one. For pages without their own. */
+export const shareImage = ({ storeName, ogImage }: Pick<SiteSetting, 'storeName' | 'ogImage'>) => {
+  const upload = uploaded(ogImage)
+  if (upload?.url) return { url: upload.url, width: upload.width ?? OG_SIZE.width, height: upload.height ?? OG_SIZE.height, alt: upload.alt }
+  return { url: '/og', ...OG_SIZE, alt: `${storeName}, ${SITE_TAGLINE.toLowerCase()}` }
+}
 
 type Options = { title?: string; description?: string; path: string; noindex?: boolean; image?: string }
 
@@ -16,8 +23,9 @@ type Options = { title?: string; description?: string; path: string; noindex?: b
  * them in full; the share image is the brand one unless the page passes its own.
  */
 export async function pageMetadata({ title, description, path, noindex = false, image }: Options): Promise<Metadata> {
-  const { storeName } = await getSettings()
-  const picture = image ? { url: image, ...OG_SIZE, alt: title ?? storeName } : shareImage(storeName)
+  const settings = await getSettings()
+  const { storeName } = settings
+  const picture = image ? { url: image, ...OG_SIZE, alt: title ?? storeName } : shareImage(settings)
   const fullTitle = title ? `${title} · ${storeName}` : undefined
   return {
     ...(title ? { title } : {}),
