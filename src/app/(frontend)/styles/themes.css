@@ -67,32 +67,32 @@ html[data-theme='forest'] {
 }
 
 html[data-theme='mars'] {
-  color-scheme: dark;
-  --ground: #1d0e0a;
-  --ink: #f7e4d6;
-  --muted: #c0998a;
-  --faint: #8a6a5e;
-  --line: #3a1d15;
-  --line-strong: #52291e;
-  --tile: #2b1610;
-  --wash: #25120d;
-  --moss: #c24a22;
-  --moss-dark: #7a2810;
-  --clay: #f0a070;
-  --rust: #e07a4a;
-  --surface: #2a140e;
-  --body: #dcc0b2;
-  --band: #120806;
-  --danger: #ffa27f;
-  --danger-wash: #4a1f12;
-  --ok-wash: #3a2a14;
+  color-scheme: light;
+  --ground: #f6ece4;
+  --ink: #3b2a24;
+  --muted: #8a7266;
+  --faint: #b5a095;
+  --line: #e8d8cc;
+  --line-strong: #d8c2b3;
+  --tile: #efdfd3;
+  --wash: #f1e3d8;
+  --moss: #b5654a;
+  --moss-dark: #7d4636;
+  --clay: #c98a62;
+  --rust: #a4533a;
+  --surface: #fbf4ee;
+  --body: #5e4a41;
+  --band: #ecd9cb;
+  --danger: #b4452d;
+  --danger-wash: #f6ddd2;
+  --ok-wash: #e6e3cf;
 }
 
 /* On the dark schemes --ink is the light colour, so text that sits on the accent needs its own. */
-html:is([data-theme='black'], [data-theme='forest'], [data-theme='mars']) .btn--dark:hover {
+html:is([data-theme='black'], [data-theme='forest']) .btn--dark:hover {
   color: #fff;
 }
 
-html:is([data-theme='black'], [data-theme='forest'], [data-theme='mars']) :is(.site-footer, .announce) {
+html:is([data-theme='black'], [data-theme='forest']) :is(.site-footer, .announce) {
   border-top: 1px solid var(--line);
 }
