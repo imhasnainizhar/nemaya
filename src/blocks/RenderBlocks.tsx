@@ -37,6 +37,7 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           calm={ctx.calm}
           fullHeight={block.fullHeight ?? false}
           video={mediaUrl(block.video)}
+          loop={block.backdropLoop ?? true}
         />
       )
     case 'heroCampaign': {
@@ -49,6 +50,7 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           ctaHref={edit ? `/collections/${edit.slug}` : '/shop'}
           background={block.background ?? undefined}
           video={mediaUrl(block.video)}
+          loop={block.backdropLoop ?? true}
           calm={ctx.calm}
           art={edit ? editArt(ctx, edit, 3) : []}
           hotspots={(block.hotspots ?? []).flatMap((spot, slot) => {

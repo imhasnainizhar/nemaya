@@ -2553,3 +2553,13 @@ html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-sp
 :is(.hero, .band)[data-video='true'] :is(.hero-slide__art, .hero-campaign__art, .band__art) {
   display: none;
 }
+
+/* Code-drawn looping backdrop behind the heroes. It inherits the hero's text colour, so it tints with each slide. */
+.hero-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: inherit;
+}

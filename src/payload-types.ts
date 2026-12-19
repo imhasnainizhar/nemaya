@@ -468,6 +468,10 @@ export interface HeroCampaignBlock {
    */
   video?: (number | null) | Media;
   /**
+   * Slow folds of cloth drift behind the hero. Hidden when a video is set, and still for calm stores.
+   */
+  backdropLoop?: boolean | null;
+  /**
    * The hero takes the full height of the screen, phones included.
    */
   fullHeight?: boolean | null;
@@ -502,6 +506,10 @@ export interface HeroSlidesBlock {
    * Optional. A short, silent MP4 or WebM loop, under about 10 MB. It plays behind the section and the text turns light over it.
    */
   video?: (number | null) | Media;
+  /**
+   * Slow folds of cloth drift behind the hero. Hidden when a video is set, and still for calm stores.
+   */
+  backdropLoop?: boolean | null;
   /**
    * The hero takes the full height of the screen, phones included.
    */
@@ -1258,6 +1266,7 @@ export interface HeroCampaignBlockSelect<T extends boolean = true> {
   ctaEdit?: T;
   background?: T;
   video?: T;
+  backdropLoop?: T;
   fullHeight?: T;
   hotspots?:
     | T
@@ -1280,6 +1289,7 @@ export interface HeroSlidesBlockSelect<T extends boolean = true> {
   seconds?: T;
   autoplay?: T;
   video?: T;
+  backdropLoop?: T;
   fullHeight?: T;
   hidden?: T;
   id?: T;

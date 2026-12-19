@@ -7,6 +7,7 @@ import { ArrowIcon } from '@/components/icons'
 import { usePrefersReducedMotion } from '@/components/useMotion'
 
 import { BackgroundVideo } from './BackgroundVideo'
+import { HeroLoop } from './HeroLoop'
 import type { ShopEdit, ShopProduct } from '@/lib/catalog'
 import { formatMoney } from '@/lib/money'
 
@@ -27,7 +28,7 @@ const useMastheadColours = (ink: string, ground: string) => {
 
 type Slide = { edit: ShopEdit; art: string[] }
 
-export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight, video }: { slides: Slide[]; seconds: number; autoplay: boolean; calm: boolean; fullHeight: boolean; video?: string | null }) {
+export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight, video, loop = true }: { slides: Slide[]; seconds: number; autoplay: boolean; calm: boolean; fullHeight: boolean; video?: string | null; loop?: boolean }) {
   const reduced = usePrefersReducedMotion()
   const [index, setIndex] = useState(0)
   const [userPaused, setUserPaused] = useState<boolean | null>(null)
@@ -45,7 +46,7 @@ export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight, video 
       data-video={Boolean(video)}
       style={video ? { background: '#151412', color: '#F7F6F3' } : { background: current.edit.background, color: current.edit.ink }}
     >
-      {video ? <BackgroundVideo src={video} calm={calm} /> : null}
+      {video ? <BackgroundVideo src={video} calm={calm} /> : loop ? <HeroLoop calm={calm} /> : null}
       {slides.map(({ edit, art }, slideIndex) => {
         const active = slideIndex === index
         return (
@@ -112,9 +113,9 @@ export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight, video 
 
 type Hotspot = SpotPosition & { product: ShopProduct }
 
-type CampaignProps = { eyebrow: string; headline: string; ctaLabel: string; ctaHref: string; background?: string; video?: string | null; calm?: boolean; art: string[]; hotspots: Hotspot[]; currency: string; fullHeight: boolean; editable: boolean }
+type CampaignProps = { eyebrow: string; headline: string; ctaLabel: string; ctaHref: string; background?: string; video?: string | null; loop?: boolean; calm?: boolean; art: string[]; hotspots: Hotspot[]; currency: string; fullHeight: boolean; editable: boolean }
 
-export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background, video, calm, art, hotspots, currency, fullHeight, editable }: CampaignProps) {
+export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background, video, loop = true, calm, art, hotspots, currency, fullHeight, editable }: CampaignProps) {
   const [open, setOpen] = useState<number | null>(0)
   const root = useRef<HTMLElement>(null)
   const layer = useRef<HTMLDivElement>(null)
@@ -141,7 +142,7 @@ export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background,
 
   return (
     <section ref={root} className={`hero hero--campaign${fullHeight ? ' hero--full' : ''}`} aria-labelledby="hero-campaign-title" data-video={Boolean(video)} style={{ background: background ?? 'var(--moss-dark)' }}>
-      {video ? <BackgroundVideo src={video} calm={calm} /> : null}
+      {video ? <BackgroundVideo src={video} calm={calm} /> : loop ? <HeroLoop calm={calm} /> : null}
       <div className="hero-campaign__art" aria-hidden>
         {art.map((src, artIndex) => (
           /* eslint-disable-next-line @next/next/no-img-element -- SVG product art */
