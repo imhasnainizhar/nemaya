@@ -2047,6 +2047,12 @@ input[role='switch']:checked::after {
 .prose-section {
   max-width: 760px;
   padding-top: 32px;
+  padding-bottom: 32px;
+}
+
+/* Help pages stack several text sections: they share one gap rather than doubling it. */
+.prose-section + .prose-section {
+  padding-top: 0;
 }
 
 .prose-section h2 {
