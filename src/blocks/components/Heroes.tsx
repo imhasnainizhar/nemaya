@@ -103,7 +103,7 @@ export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight }: { sl
 
 type Hotspot = SpotPosition & { product: ShopProduct }
 
-type CampaignProps = { eyebrow: string; headline: string; ctaLabel: string; ctaHref: string; background: string; art: string[]; hotspots: Hotspot[]; currency: string; fullHeight: boolean; editable: boolean }
+type CampaignProps = { eyebrow: string; headline: string; ctaLabel: string; ctaHref: string; background?: string; art: string[]; hotspots: Hotspot[]; currency: string; fullHeight: boolean; editable: boolean }
 
 export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background, art, hotspots, currency, fullHeight, editable }: CampaignProps) {
   const [open, setOpen] = useState<number | null>(0)
@@ -131,7 +131,7 @@ export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background,
   const words = headline.split(' ')
 
   return (
-    <section ref={root} className={`hero hero--campaign${fullHeight ? ' hero--full' : ''}`} aria-labelledby="hero-campaign-title" style={{ background }}>
+    <section ref={root} className={`hero hero--campaign${fullHeight ? ' hero--full' : ''}`} aria-labelledby="hero-campaign-title" style={{ background: background ?? 'var(--moss-dark)' }}>
       <div className="hero-campaign__art" aria-hidden>
         {art.map((src, artIndex) => (
           /* eslint-disable-next-line @next/next/no-img-element -- SVG product art */

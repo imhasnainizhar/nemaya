@@ -46,7 +46,7 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           headline={block.headline}
           ctaLabel={block.ctaLabel}
           ctaHref={edit ? `/collections/${edit.slug}` : '/shop'}
-          background={block.background ?? edit?.background ?? '#2F3624'}
+          background={block.background ?? undefined}
           art={edit ? editArt(ctx, edit, 3) : []}
           hotspots={(block.hotspots ?? []).flatMap((spot, slot) => {
             const [product] = resolveProducts(ctx, [spot.product])
@@ -80,7 +80,7 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           body={block.body ?? ''}
           image={mediaUrl(block.image)}
           imageSide={block.imageSide === 'right' ? 'right' : 'left'}
-          background={block.background ?? '#DCE3D3'}
+          background={block.background ?? undefined}
           spots={(block.spots ?? []).flatMap((spot, slot) => {
             const [product] = resolveProducts(ctx, [spot.product])
             return product ? [{ product, art: cutoutOf(product), x: spot.x, y: spot.y, slot }] : []
@@ -103,8 +103,8 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           stops={(block.colours ?? []).flatMap((stop) => {
             const [product] = resolveProducts(ctx, [stop.product])
             if (!product) return []
-            const background = stop.background ?? '#DDE3D2'
-            const ink = stop.ink ?? '#2F3624'
+            const background = stop.background ?? 'var(--tile)'
+            const ink = stop.ink ?? 'var(--ink)'
             return [
               {
                 key: stop.colour,
@@ -136,7 +136,7 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           title={block.title}
           note={block.note ?? ''}
           goesLiveAt={block.goesLiveAt}
-          background={block.background ?? '#2F3624'}
+          background={block.background ?? undefined}
           serverNow={ctx.now}
           art={products.map(cutoutOf).filter(Boolean)}
           shopHref={products[0] ? `/products/${products[0].slug}` : '/shop?sort=newest'}

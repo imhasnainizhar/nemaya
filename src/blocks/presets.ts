@@ -28,11 +28,11 @@ export function blockPresets(catalog: Catalog, media: MediaLookup, now: number):
   const layering = catalog.edits.find((edit) => edit.slug === 'the-layering-edit') ?? catalog.edits[0]
   const firstEdit = catalog.edits[0]
 
-  const colourStops: { colour: ColourKey; blurb: string; background: string; ink: string }[] = [
-    { colour: 'moss', blurb: 'Deep green from plant-based dyes. Our most-loved colour, two seasons running.', background: '#DDE3D2', ink: '#2F3624' },
-    { colour: 'clay', blurb: 'A warm, earthy orange that softens a little more with every wash.', background: '#F0D9CC', ink: '#8E4A2B' },
-    { colour: 'bark', blurb: 'Our deepest brown. Reads almost black indoors, rich brown in daylight.', background: '#D9D2C7', ink: '#2A241D' },
-    { colour: 'sand', blurb: 'Calm and bright. Goes with every other colour we make.', background: '#EFE8DA', ink: '#5E4E36' },
+  const colourStops: { colour: ColourKey; blurb: string }[] = [
+    { colour: 'moss', blurb: 'Deep green from plant-based dyes. Our most-loved colour, two seasons running.' },
+    { colour: 'clay', blurb: 'A warm, earthy orange that softens a little more with every wash.' },
+    { colour: 'bark', blurb: 'Our deepest brown. Reads almost black indoors, rich brown in daylight.' },
+    { colour: 'sand', blurb: 'Calm and bright. Goes with every other colour we make.' },
   ]
 
   const before = media('tile-essential-oversized-hoodie-sand.svg')
@@ -64,7 +64,6 @@ export function blockPresets(catalog: Catalog, media: MediaLookup, now: number):
       headline: firstEdit?.title ?? 'New season',
       ctaLabel: 'Shop the collection',
       ctaEdit: firstEdit?.id ?? null,
-      background: firstEdit?.background ?? '#2F3624',
       hotspots: ids('quilted-puffer-jacket', 'relaxed-cargo-pant', 'linen-overshirt').map((product, index) => ({ product, x: [30, 47, 63][index] ?? 50, y: [34, 62, 24][index] ?? 50 })),
     },
     heroSlides: { blockType: 'heroSlides', slides: editIds, seconds: '6', autoplay: true },
@@ -80,7 +79,6 @@ export function blockPresets(catalog: Catalog, media: MediaLookup, now: number):
       heading: 'Layered for the cold',
       body: 'A puffer over a heavyweight hoodie, cargo pants and a beanie. Tap a dot to see each piece.',
       imageSide: 'left',
-      background: '#DCE3D2',
       spots: [
         { slug: 'rib-knit-beanie', x: 30, y: 18 },
         { slug: 'quilted-puffer-jacket', x: 34, y: 48 },
@@ -131,7 +129,6 @@ export function blockPresets(catalog: Catalog, media: MediaLookup, now: number):
       title: layering?.title ?? 'The next drop',
       goesLiveAt: nextDropDate(now),
       note: 'Small runs, while they last',
-      background: '#2F3624',
       products: layering ? catalog.products.filter((product) => product.cutout && product.editSlugs.includes(layering.slug)).slice(0, 3).map((product) => product.id) : [],
     },
     ...(before !== null && after !== null && {
