@@ -17,7 +17,7 @@
   overflow: hidden;
   display: flex;
   align-items: center;
-  background: var(--ink);
+  background: var(--band);
   color: #e9e6df;
   font-size: 13px;
   white-space: nowrap;
@@ -961,7 +961,7 @@
 
 /* ---------- footer ---------- */
 .site-footer {
-  background: var(--ink);
+  background: var(--band);
   color: #e9e6df;
 }
 

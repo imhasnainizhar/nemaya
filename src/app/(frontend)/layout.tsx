@@ -26,6 +26,7 @@ import './styles/chrome.css'
 import './styles/shop.css'
 import './styles/sections.css'
 import './styles/interactions.css'
+import './styles/themes.css'
 
 
 // Every page reads the session cookie (admin tools, draft preview), so nothing here can be prerendered.
@@ -47,7 +48,12 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-export const viewport: Viewport = { themeColor: '#f7f6f3', colorScheme: 'light' }
+const THEME_COLOUR = { organic: '#f7f6f3', white: '#ffffff', black: '#0b0b0a', forest: '#0f2118', mars: '#1d0e0a' } as const
+
+export async function generateViewport(): Promise<Viewport> {
+  const { theme } = await getSettings()
+  return { themeColor: THEME_COLOUR[theme], colorScheme: theme === 'organic' || theme === 'white' ? 'light' : 'dark' }
+}
 
 export default async function StorefrontLayout({ children }: { children: ReactNode }) {
   const preview = await isPreview()
@@ -73,9 +79,9 @@ export default async function StorefrontLayout({ children }: { children: ReactNo
   const gaps = settings.style === 'minimal' && !settings.minimalGaps ? 'none' : 'keep'
 
   return (
-    <html lang="en" className={`${inter.variable} ${interTight.variable}`} data-motion={settings.motion} data-style={settings.style} data-gaps={gaps}>
+    <html lang="en" className={`${inter.variable} ${interTight.variable}`} data-motion={settings.motion} data-style={settings.style} data-gaps={gaps} data-theme={settings.theme} data-nav={settings.navLayout}>
       <body>
-        <RootAttributes motion={settings.motion} style={settings.style} gaps={gaps} />
+        <RootAttributes motion={settings.motion} style={settings.style} gaps={gaps} theme={settings.theme} nav={settings.navLayout} />
         <SmoothScroll />
         <Preloader />
         <PageTransition />
