@@ -211,12 +211,25 @@ export async function seed(payload: Payload): Promise<void> {
   const p = (handle: string) => id(productIds, handle)
   const e = (slug: string) => id(editIds, slug)
 
+  const nextDrop = new Date(Date.now() + 14 * 86_400_000)
+  nextDrop.setUTCHours(10, 0, 0, 0)
+
+  // Section colours are left unset on purpose, so the home page follows whichever colour scheme is chosen.
   const layout: NonNullable<Page['layout']> = [
     { blockType: 'heroSlides', slides: EDITS.map((edit) => e(edit.slug)), seconds: '6', autoplay: true },
-    { blockType: 'ticker', items: ['Organic cotton', 'European flax', 'Recycled fill', 'Garment dyed'].map((text) => ({ text })) },
+    { blockType: 'ticker', items: ['Organic cotton', 'European flax', 'Recycled fill', 'Garment dyed', 'Made in small runs'].map((text) => ({ text })) },
     { blockType: 'categoryTiles', heading: 'Shop by category' },
+    { blockType: 'newIn', heading: 'New in', limit: 8, layout: 'swiper', clipOverflow: false },
     { blockType: 'imageBand', eyebrow: 'Essentials', heading: 'Made slow. Worn daily.', body: 'Dense cotton, quiet colours and cuts that get better with every wear.', edit: e('essentials') },
-    { blockType: 'newIn', heading: 'New in', limit: 4 },
+    {
+      blockType: 'shopByColour',
+      colours: [
+        { colour: 'moss', product: p('quilted-puffer-jacket'), blurb: 'Deep green from plant-based dyes. Our most-loved colour, two seasons running.' },
+        { colour: 'clay', product: p('corduroy-work-jacket'), blurb: 'A warm, earthy orange that softens a little more with every wash.' },
+        { colour: 'bark', product: p('essential-oversized-hoodie'), blurb: 'Our deepest brown. Reads almost black indoors, rich brown in daylight.' },
+        { colour: 'sand', product: p('classic-crew-sweatshirt'), blurb: 'Calm and bright. Goes with every other colour we make.' },
+      ],
+    },
     { blockType: 'collectionsFeature', heading: 'Collections', edits: EDITS.map((edit) => e(edit.slug)) },
     { blockType: 'lookbook', eyebrow: 'Lookbook', heading: 'The Layering Edit', products: [p('quilted-puffer-jacket'), p('corduroy-work-jacket'), p('rib-knit-beanie'), p('earth-zip-hoodie')] },
     {
@@ -228,6 +241,36 @@ export async function seed(payload: Payload): Promise<void> {
         { value: '260gsm', label: 'Organic cotton jersey. A boxy tee with real weight, made to outlast the season.' },
       ],
     },
+    {
+      blockType: 'cardStack',
+      eyebrow: 'Staff picks',
+      heading: "What we're wearing this week",
+      picks: [
+        { product: p('linen-overshirt'), pickedBy: 'Maya' },
+        { product: p('relaxed-cargo-pant'), pickedBy: 'Jo' },
+        { product: p('heavyweight-boxy-tee'), pickedBy: 'Ines' },
+      ],
+    },
+    {
+      blockType: 'reviewTicker',
+      eyebrow: 'Reviews',
+      heading: 'Worn in, by you',
+      reviews: [
+        { name: 'Sam', city: 'Leeds', product: p('essential-oversized-hoodie'), rating: 5, text: 'Heaviest hoodie I own and it still looks new after a winter of wearing it.' },
+        { name: 'Priya', city: 'Austin', product: p('relaxed-cargo-pant'), rating: 5, text: 'The stone colour is perfect. Fits roomy without looking sloppy.' },
+        { name: 'Jonas', city: 'Berlin', product: p('quilted-puffer-jacket'), rating: 4, text: 'Warm, light and the moss is even nicer in person.' },
+        { name: 'Luca', city: 'Milan', product: p('corduroy-work-jacket'), rating: 5, text: 'The clay corduroy is gorgeous. Pockets are actually useful.' },
+      ],
+    },
+    {
+      blockType: 'dropCountdown',
+      eyebrow: 'Next drop',
+      title: 'The next small run',
+      goesLiveAt: nextDrop.toISOString(),
+      note: 'Small runs, while they last',
+      products: [p('quilted-puffer-jacket'), p('earth-zip-hoodie')],
+    },
+    { blockType: 'newsletter', eyebrow: 'Newsletter', heading: 'Get the next drop first', body: 'One email when a collection goes live. No spam, and you can leave any time.', ctaLabel: 'Subscribe' },
   ]
   await upsertBySlug(payload, 'pages', 'home', { title: 'Home', slug: 'home', kind: 'landing', layout, _status: 'published' })
   log('home page')
