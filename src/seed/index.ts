@@ -7,6 +7,7 @@ import type { Page, User } from '@/payload-types'
 import { isColourKey, type ColourKey, type Size } from '@/lib/palette'
 
 import catalogJson from './catalog.json'
+import { seedRange } from './range'
 
 const assets = path.join(path.dirname(fileURLToPath(import.meta.url)), 'assets')
 
@@ -202,6 +203,7 @@ export async function seed(payload: Payload): Promise<void> {
     )
   }
   log(`${productIds.size} products`)
+  log(`${await seedRange(payload)} range products`)
 
   const id = (map: Map<string, number>, key: string): number => {
     const value = map.get(key)
