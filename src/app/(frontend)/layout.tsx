@@ -27,6 +27,7 @@ import './styles/shop.css'
 import './styles/sections.css'
 import './styles/interactions.css'
 import './styles/themes.css'
+import './styles/nav.css'
 
 
 // Every page reads the session cookie (admin tools, draft preview), so nothing here can be prerendered.

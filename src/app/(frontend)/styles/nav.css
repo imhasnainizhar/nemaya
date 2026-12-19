@@ -1,0 +1,86 @@
+/* Desktop navigation layouts. `classic` is the default bar in chrome.css; phones and tablets always keep it. */
+@media (min-width: 761px) {
+  html:is([data-nav='floating'], [data-nav='dock']) .site-header {
+    width: min(calc(100% - var(--gutter) * 2), var(--page));
+    margin-inline: auto;
+    padding: 8px 12px 8px 8px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ground) 84%, transparent);
+    color: var(--ink);
+    -webkit-backdrop-filter: blur(18px) saturate(1.4);
+    backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 14px 44px rgb(0 0 0 / 0.14);
+  }
+
+  /* The bar is a pill in both layouts, so it keeps its own colours over a hero instead of turning see-through. */
+  html:is([data-nav='floating'], [data-nav='dock']) .masthead[data-overlay='true'][data-at-top='true'] .site-header {
+    background: color-mix(in srgb, var(--ground) 84%, transparent);
+    color: var(--ink);
+    border-color: var(--line);
+  }
+
+  html:is([data-nav='floating'], [data-nav='dock']) .masthead[data-overlay='true'][data-at-top='true'] .bag-button {
+    background: var(--ink);
+    color: var(--ground);
+  }
+
+  html:is([data-nav='floating'], [data-nav='dock']) .masthead[data-overlay='true'][data-at-top='true'] .bag-button__count {
+    background: var(--ground);
+    color: var(--ink);
+  }
+
+  html[data-nav='floating'] .masthead {
+    padding-bottom: 0;
+  }
+
+  html[data-nav='floating'] .site-header {
+    margin-top: 12px;
+  }
+
+  html[data-nav='floating'] .masthead:not([data-overlay='true']) {
+    margin-bottom: -12px;
+  }
+
+  /* Dock: the bar sits at the bottom of the screen and never hides. Only the announcement stays at the top. */
+  html[data-nav='dock'] .masthead {
+    position: relative;
+    transform: none;
+  }
+
+  html[data-nav='dock'] .masthead[data-overlay='true'] {
+    position: absolute;
+    left: 0;
+    right: 0;
+  }
+
+  html[data-nav='dock'] .site-header {
+    position: fixed;
+    z-index: 40;
+    bottom: 16px;
+    left: 50%;
+    width: min(calc(100% - var(--gutter) * 2), 920px);
+    margin: 0;
+    transform: translateX(-50%);
+    animation: dock-in 560ms var(--ease-panel) both;
+  }
+
+  html[data-nav='dock'] .site-footer {
+    padding-bottom: 104px;
+  }
+
+  html[data-nav='dock'] body:not(:has(.site-footer)) {
+    padding-bottom: 88px;
+  }
+
+  html[data-nav='dock'] .build-pill {
+    bottom: 96px;
+  }
+}
+
+@keyframes dock-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+}
