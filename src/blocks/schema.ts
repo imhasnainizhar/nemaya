@@ -91,7 +91,26 @@ export const NewIn: Block = {
   slug: 'newIn',
   interfaceName: 'NewInBlock',
   labels: { singular: 'New in', plural: 'New in' },
-  fields: [heading('New in'), { name: 'limit', type: 'number', min: 2, max: 8, defaultValue: 4 }],
+  fields: [
+    heading('New in'),
+    { name: 'limit', type: 'number', min: 2, max: 8, defaultValue: 4 },
+    {
+      name: 'layout',
+      type: 'select',
+      defaultValue: 'swiper',
+      options: [
+        { label: 'Swiper (swipe sideways)', value: 'swiper' },
+        { label: 'Grid', value: 'grid' },
+      ],
+    },
+    {
+      name: 'clipOverflow',
+      label: 'Clip swiper at the page edge',
+      type: 'checkbox',
+      defaultValue: false,
+      admin: { description: 'Off: cards slide out past the page edge to the screen edge. On: they are cut off at the page edge. Swiper only.', condition: (_data, sibling) => sibling?.layout !== 'grid' },
+    },
+  ],
 }
 
 export const CollectionsFeature: Block = {
