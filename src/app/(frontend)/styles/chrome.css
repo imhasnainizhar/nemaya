@@ -27,6 +27,11 @@
   padding-right: 8px;
 }
 
+/* Hovering the strip holds it still so the message can be read. */
+.announce:hover .marquee {
+  animation-play-state: paused;
+}
+
 .site-header {
   display: flex;
   align-items: center;
@@ -1014,6 +1019,7 @@
 .site-footer__links div {
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 12px;
 }
 

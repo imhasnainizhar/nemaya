@@ -713,6 +713,7 @@
 
 .new-in {
   padding-top: 112px;
+  padding-bottom: 112px;
 }
 
 .rail__controls {
@@ -752,6 +753,7 @@
 @media (max-width: 760px) {
   .new-in {
     padding-top: 72px;
+    padding-bottom: 72px;
   }
 
   .rail__controls .round-btn {
@@ -2470,7 +2472,6 @@ html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-sp
 
 /* Newsletter signup */
 .signup {
-  margin: 72px 0;
   padding: 72px 0;
   background: var(--wash);
 }
@@ -2517,7 +2518,6 @@ html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-sp
 
 @media (max-width: 860px) {
   .signup {
-    margin: 48px 0;
     padding: 48px 0;
   }
 
@@ -2552,4 +2552,14 @@ html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-sp
 
 :is(.hero, .band)[data-video='true'] :is(.hero-slide__art, .hero-campaign__art, .band__art) {
   display: none;
+}
+
+/* Code-drawn looping backdrop behind the heroes. It inherits the hero's text colour, so it tints with each slide. */
+.hero-loop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  color: inherit;
 }

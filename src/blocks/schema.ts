@@ -25,6 +25,15 @@ const video: Field = {
   admin: { description: 'Optional. A short, silent MP4 or WebM loop, under about 10 MB. It plays behind the section and the text turns light over it.' },
 }
 
+/** On by default; a block saved before this field existed reads null, which the renderer also treats as on. */
+const backdropLoop: Field = {
+  name: 'backdropLoop',
+  label: 'Animated backdrop',
+  type: 'checkbox',
+  defaultValue: true,
+  admin: { description: 'Slow folds of cloth drift behind the hero. Hidden when a video is set, and still for calm stores.' },
+}
+
 const hexColour = (name: string): Field => ({
   name,
   type: 'text',
@@ -44,6 +53,7 @@ export const HeroCampaign: Block = {
     { name: 'ctaEdit', type: 'relationship', relationTo: 'edits' },
     hexColour('background'),
     video,
+    backdropLoop,
     fullHeight,
     {
       name: 'hotspots',
@@ -74,6 +84,7 @@ export const HeroSlides: Block = {
     },
     { name: 'autoplay', type: 'checkbox', defaultValue: true },
     video,
+    backdropLoop,
     fullHeight,
   ],
 }
