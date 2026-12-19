@@ -2089,10 +2089,6 @@ input[role='switch']:checked::after {
   animation: pill-in 520ms var(--ease-panel) 400ms both;
 }
 
-.build-pill form {
-  margin: 0;
-}
-
 .build-pill__admin {
   display: inline-flex;
   align-items: center;
@@ -2113,8 +2109,9 @@ input[role='switch']:checked::after {
   transform: translateY(-2px);
 }
 
-.build-pill button {
+.build-pill__edit {
   display: inline-flex;
+  text-decoration: none;
   align-items: center;
   gap: 8px;
   min-height: 44px;
@@ -2131,7 +2128,7 @@ input[role='switch']:checked::after {
     box-shadow 220ms var(--ease-out);
 }
 
-.build-pill button:hover {
+.build-pill__edit:hover {
   transform: translateY(-2px);
   box-shadow: 0 14px 36px rgb(37 88 232 / 0.4);
 }

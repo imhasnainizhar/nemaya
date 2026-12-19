@@ -115,9 +115,9 @@ export function AccountView({ initialTab, profile, orders, wishlist: initialWish
             </button>
           ))}
           {profile.isAdmin ? (
-            <Link href="/build" className="account__build">
+            <a href="/build/start" target="_blank" rel="noopener" className="account__build">
               Build mode
-            </Link>
+            </a>
           ) : null}
         </nav>
         <Link href="/sign-out" className="link-button account__signout">
