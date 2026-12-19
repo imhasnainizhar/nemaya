@@ -51,6 +51,8 @@ export default buildConfig({
     // alwaysInsertFields keeps the media schema, and so the migrations, the same whether or not Blob is on.
     vercelBlobStorage({
       alwaysInsertFields: true,
+      // Files go straight from the browser to Blob, so videos are not capped by the function request size.
+      clientUploads: true,
       enabled: Boolean(process.env.VERCEL) || Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       collections: { media: true },
       token: process.env.VERCEL ? required('BLOB_READ_WRITE_TOKEN') : process.env.BLOB_READ_WRITE_TOKEN,

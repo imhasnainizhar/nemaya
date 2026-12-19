@@ -77,8 +77,11 @@ export const LoginCodes: CollectionConfig = {
 export const Media: CollectionConfig = {
   slug: 'media',
   access: { read: anyone, create: adminOnly, update: adminOnly, delete: adminOnly },
-  upload: { mimeTypes: ['image/*'] },
-  fields: [{ name: 'alt', type: 'text', required: true }],
+  upload: { mimeTypes: ['image/*', 'video/mp4', 'video/webm'] },
+  fields: [
+    { name: 'alt', type: 'text', required: true },
+    { name: 'credit', type: 'text', admin: { description: 'Who made it and where it came from, for stock photos and clips.' } },
+  ],
 }
 
 export const Categories: CollectionConfig = {
