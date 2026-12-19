@@ -206,7 +206,7 @@ const remaining = (target: number, now: number) => {
   ]
 }
 
-type CountdownProps = { eyebrow: string; title: string; note: string; goesLiveAt: string; background: string; serverNow: number; art: string[]; shopHref: string }
+type CountdownProps = { eyebrow: string; title: string; note: string; goesLiveAt: string; background?: string; serverNow: number; art: string[]; shopHref: string }
 
 export function DropCountdown({ eyebrow, title, note, goesLiveAt, background, serverNow, art, shopHref }: CountdownProps) {
   const target = new Date(goesLiveAt).getTime()
@@ -224,7 +224,7 @@ export function DropCountdown({ eyebrow, title, note, goesLiveAt, background, se
   const [days, hours, minutes] = units
 
   return (
-    <section className="countdown" aria-labelledby="countdown-title" style={{ background }}>
+    <section className="countdown" aria-labelledby="countdown-title" style={{ background: background ?? 'var(--moss-dark)' }}>
       <div className="page-width countdown__inner">
         <div className="countdown__copy">
           {eyebrow ? <p className="eyebrow countdown__muted">{live ? 'Live now' : eyebrow}</p> : null}

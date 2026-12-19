@@ -17,7 +17,7 @@ type Props = {
   body: string
   image: string | null
   imageSide: 'left' | 'right'
-  background: string
+  background?: string
   spots: Spot[]
   currency: string
   /** Build mode's preview: dots can be dragged, and each drop is reported to the editor. */
@@ -52,7 +52,7 @@ export function ShopTheLook({ eyebrow, heading, body, image, imageSide, backgrou
 
   return (
     <section className="page-width look-split" data-side={imageSide} aria-labelledby="look-split-title">
-      <div ref={media} className="look-split__media" data-editable={editable} style={{ background }}>
+      <div ref={media} className="look-split__media" data-editable={editable} style={{ background: background ?? 'var(--tile)' }}>
         {image ? (
           /* eslint-disable-next-line @next/next/no-img-element -- merchant image from the media library */
           <img src={image} alt="" className="look-split__image" />
