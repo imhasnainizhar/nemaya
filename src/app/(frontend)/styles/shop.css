@@ -2081,8 +2081,8 @@ input[role='switch']:checked::after {
   min-height: 44px;
   padding: 0 18px;
   border-radius: 999px;
-  background: var(--ink);
-  color: var(--ground);
+  background: #0a0a0a;
+  color: #fff;
   font-size: 14px;
   font-weight: 600;
   text-decoration: none;
@@ -2093,6 +2093,12 @@ input[role='switch']:checked::after {
 
 .build-pill__admin:hover {
   transform: translateY(-2px);
+}
+
+/* Plain black on the light schemes, plain white on the dark ones, never a tinted ink. */
+html:is([data-theme='black'], [data-theme='forest']) .build-pill__admin {
+  background: #fff;
+  color: #0a0a0a;
 }
 
 .build-pill__edit {
