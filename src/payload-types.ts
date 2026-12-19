@@ -67,6 +67,7 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    feedback: Feedback;
     subscribers: Subscriber;
     users: User;
     sessions: Session;
@@ -84,6 +85,7 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    feedback: FeedbackSelect<false> | FeedbackSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     sessions: SessionsSelect<false> | SessionsSelect<true>;
@@ -136,6 +138,21 @@ export interface UserAuthOperations {
     email: string;
     password: string;
   };
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "feedback".
+ */
+export interface Feedback {
+  id: number;
+  subject?: string | null;
+  name: string;
+  email: string;
+  topic: 'feedback' | 'order' | 'product' | 'other';
+  message: string;
+  status: 'new' | 'handled';
+  updatedAt: string;
+  createdAt: string;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -363,6 +380,7 @@ export interface Page {
         | ReviewTickerBlock
         | CardStackBlock
         | BigTypeBlock
+        | ContactFormBlock
       )[]
     | null;
   updatedAt: string;
@@ -758,6 +776,24 @@ export interface BigTypeBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactFormBlock".
+ */
+export interface ContactFormBlock {
+  eyebrow?: string | null;
+  heading: string;
+  body?: string | null;
+  ctaLabel: string;
+  thanks: string;
+  /**
+   * Hide this section on the live site.
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -780,6 +816,10 @@ export interface PayloadKv {
 export interface PayloadLockedDocument {
   id: number;
   document?:
+    | ({
+        relationTo: 'feedback';
+        value: number | Feedback;
+      } | null)
     | ({
         relationTo: 'subscribers';
         value: number | Subscriber;
@@ -861,6 +901,20 @@ export interface PayloadMigration {
   batch?: number | null;
   updatedAt: string;
   createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "feedback_select".
+ */
+export interface FeedbackSelect<T extends boolean = true> {
+  subject?: T;
+  name?: T;
+  email?: T;
+  topic?: T;
+  message?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1057,6 +1111,7 @@ export interface PagesSelect<T extends boolean = true> {
         reviewTicker?: T | ReviewTickerBlockSelect<T>;
         cardStack?: T | CardStackBlockSelect<T>;
         bigType?: T | BigTypeBlockSelect<T>;
+        contactForm?: T | ContactFormBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1351,6 +1406,20 @@ export interface BigTypeBlockSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactFormBlock_select".
+ */
+export interface ContactFormBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  ctaLabel?: T;
+  thanks?: T;
   hidden?: T;
   id?: T;
   blockName?: T;

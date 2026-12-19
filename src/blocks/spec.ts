@@ -33,6 +33,7 @@ const LABELS: Record<string, string> = {
   x: 'Across (%)',
   y: 'Down (%)',
   limit: 'How many',
+  thanks: 'Message after sending',
   ink: 'Text colour',
 }
 
@@ -55,6 +56,7 @@ const ABOUT: Record<string, { group: BlockGroup; description: string; motion?: s
   beforeAfter: { group: 'motion', description: 'Drag to compare two images', motion: 'The handle nudges until someone drags it.' },
   reviewTicker: { group: 'motion', description: 'Two rows of reviews drifting past', motion: 'Rows scroll in opposite directions and pause on hover.' },
   cardStack: { group: 'motion', description: 'Staff picks you flick through', motion: 'Cards fan out and the top one swings away.' },
+  contactForm: { group: 'content', description: 'A form that sends messages to your inbox' },
   bigType: { group: 'motion', description: 'Huge words filled with moving colour', motion: 'Colour pans through the letters; spacing opens on hover.' },
 }
 

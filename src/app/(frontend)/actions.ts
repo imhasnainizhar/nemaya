@@ -5,6 +5,7 @@ import { z } from 'zod'
 
 import { normalizeEmail } from '@/auth/tokens'
 import { AVATAR_KEYS } from '@/lib/avatars'
+import { FeedbackInput, fieldErrors, type FieldErrors } from '@/lib/forms'
 import { getViewer, payloadClient } from '@/lib/data'
 
 export type FormState = { status: 'idle' } | { status: 'ok'; message: string } | { status: 'error'; message: string }
@@ -49,4 +50,33 @@ export async function updateProfile(input: { name: string; newsletter: boolean; 
   await payload.update({ collection: 'users', id: viewer.id, data: parsed.data, overrideAccess: true })
   revalidatePath('/account')
   return { status: 'ok', message: 'Saved' }
+}
+
+export type ContactState =
+  | { status: 'idle' }
+  | { status: 'ok' }
+  | { status: 'error'; message: string; errors: FieldErrors; values: Record<string, string> }
+
+const MESSAGES_PER_HOUR = 5
+
+/** The contact form. Anything the schema rejects comes back beside its field, with what the visitor typed, so nothing is lost. */
+export async function sendFeedback(_prev: ContactState, form: FormData): Promise<ContactState> {
+  // A field real visitors never see. Bots fill it in; they get the same "sent" answer and nothing is stored.
+  if (String(form.get('website') ?? '').trim()) return { status: 'ok' }
+
+  const values = Object.fromEntries(['name', 'email', 'topic', 'message'].map((key) => [key, String(form.get(key) ?? '')]))
+  const parsed = FeedbackInput.safeParse(values)
+  if (!parsed.success) return { status: 'error', message: 'Check the highlighted fields.', errors: fieldErrors(parsed.error), values }
+
+  const payload = await payloadClient()
+  const email = normalizeEmail(parsed.data.email)
+  const recent = await payload.count({
+    collection: 'feedback',
+    where: { and: [{ email: { equals: email } }, { createdAt: { greater_than: new Date(Date.now() - 3600_000).toISOString() } }] },
+    overrideAccess: true,
+  })
+  if (recent.totalDocs >= MESSAGES_PER_HOUR) return { status: 'error', message: 'You have sent a few messages already. Please try again in an hour.', errors: {}, values }
+
+  await payload.create({ collection: 'feedback', data: { ...parsed.data, email, status: 'new' }, overrideAccess: true })
+  return { status: 'ok' }
 }

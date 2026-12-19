@@ -4,6 +4,7 @@ import { adminOnly, adminOrOwner, adminOrSelf, anyone, nobody, publishedOrAdmin,
 import { emailCodeStrategy } from '@/auth/strategy'
 import { PAGE_BLOCKS } from '@/blocks/schema'
 import { AVATARS } from '@/lib/avatars'
+import { FEEDBACK_TOPICS } from '@/lib/forms'
 import { colourOptions, sizeOptions } from '@/lib/palette'
 
 const slugField = {
@@ -237,4 +238,36 @@ export const Subscribers: CollectionConfig = {
   fields: [{ name: 'email', type: 'email', required: true, unique: true }],
 }
 
-export const COLLECTIONS = [Subscribers, Users, Sessions, LoginCodes, Media, Categories, Edits, Products, Orders, Pages]
+export const Feedback: CollectionConfig = {
+  slug: 'feedback',
+  labels: { singular: 'Message', plural: 'Messages' },
+  admin: { group: 'Inbox', useAsTitle: 'subject', defaultColumns: ['subject', 'name', 'email', 'topic', 'status', 'createdAt'] },
+  defaultSort: '-createdAt',
+  // Visitors write through the contact form's server action, never through the API.
+  access: { read: adminOnly, create: nobody, update: adminOnly, delete: adminOnly },
+  fields: [
+    {
+      name: 'subject',
+      type: 'text',
+      admin: { hidden: true },
+      hooks: { beforeValidate: [({ siblingData }) => `${siblingData?.name ?? 'Someone'} · ${siblingData?.topic ?? 'message'}`] },
+    },
+    { name: 'name', type: 'text', required: true, maxLength: 80 },
+    { name: 'email', type: 'email', required: true },
+    { name: 'topic', type: 'select', required: true, defaultValue: 'feedback', options: FEEDBACK_TOPICS.map(({ value, label }) => ({ label, value })) },
+    { name: 'message', type: 'textarea', required: true, maxLength: 2000 },
+    {
+      name: 'status',
+      type: 'select',
+      required: true,
+      defaultValue: 'new',
+      options: [
+        { label: 'New', value: 'new' },
+        { label: 'Handled', value: 'handled' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+  ],
+}
+
+export const COLLECTIONS = [Feedback, Subscribers, Users, Sessions, LoginCodes, Media, Categories, Edits, Products, Orders, Pages]

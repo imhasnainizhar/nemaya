@@ -268,6 +268,19 @@ export const TextSection: Block = {
   fields: [heading('Heading'), { name: 'body', type: 'textarea', required: true, admin: { description: 'Blank lines start new paragraphs.' } }],
 }
 
+export const ContactForm: Block = {
+  slug: 'contactForm',
+  interfaceName: 'ContactFormBlock',
+  labels: { singular: 'Contact form', plural: 'Contact forms' },
+  fields: [
+    eyebrow('Contact'),
+    heading('Tell us what you think'),
+    { name: 'body', type: 'textarea', defaultValue: 'Questions, feedback or a problem with an order. A person reads every message.' },
+    { name: 'ctaLabel', type: 'text', required: true, defaultValue: 'Send message' },
+    { name: 'thanks', type: 'text', required: true, defaultValue: 'Thanks. We read every message and reply within two working days.' },
+  ],
+}
+
 const hidden: Field = { name: 'hidden', type: 'checkbox', defaultValue: false, admin: { description: 'Hide this section on the live site.' } }
 
 const withHidden = (block: Block): Block => ({ ...block, fields: [...block.fields, hidden] })
@@ -292,4 +305,5 @@ export const PAGE_BLOCKS: Block[] = [
   ReviewTicker,
   CardStack,
   BigType,
+  ContactForm,
 ].map(withHidden)
