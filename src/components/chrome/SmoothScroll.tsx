@@ -19,7 +19,7 @@ export function SmoothScroll() {
     const sync = () => {
       const wanted = !reduced.matches && root.dataset.motion !== 'calm'
       if (wanted && !lenis) {
-        lenis = new Lenis({ anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true })
+        lenis = new Lenis({ autoRaf: true, anchors: true, allowNestedScroll: true, stopInertiaOnNavigate: true })
       } else if (!wanted && lenis) {
         lenis.destroy()
         lenis = null
