@@ -11,14 +11,20 @@ import { getViewer, payloadClient } from '@/lib/data'
 export type FormState = { status: 'idle' } | { status: 'ok'; message: string } | { status: 'error'; message: string }
 
 const Email = z.string().trim().email('Enter an email like you@email.com').max(254)
+const Source = z.enum(['footer', 'section']).catch('footer')
 
 export async function subscribe(_prev: FormState, form: FormData): Promise<FormState> {
+  // A field real visitors never see. Bots fill it in and get the same answer.
+  if (String(form.get('website') ?? '').trim()) return { status: 'ok', message: "You're on the list for the next drop." }
   const parsed = Email.safeParse(form.get('email'))
   if (!parsed.success) return { status: 'error', message: parsed.error.issues[0]?.message ?? 'Enter a valid email' }
   const payload = await payloadClient()
   const email = normalizeEmail(parsed.data)
   const existing = await payload.find({ collection: 'subscribers', where: { email: { equals: email } }, limit: 1, depth: 0, overrideAccess: true })
-  if (!existing.docs[0]) await payload.create({ collection: 'subscribers', data: { email }, overrideAccess: true })
+  const found = existing.docs[0]
+  if (!found) await payload.create({ collection: 'subscribers', data: { email, subscribed: true, source: Source.parse(form.get('source')) }, overrideAccess: true })
+  // Signing up again after leaving puts them back on the list.
+  else if (found.subscribed === false) await payload.update({ collection: 'subscribers', id: found.id, data: { subscribed: true }, overrideAccess: true })
   return { status: 'ok', message: "You're on the list for the next drop." }
 }
 

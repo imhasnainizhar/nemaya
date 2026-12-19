@@ -100,6 +100,13 @@ export function blockPresets(catalog: Catalog, media: MediaLookup, now: number):
         { value: '260gsm', label: 'Organic cotton jersey. A tee with real weight.' },
       ],
     },
+    newsletter: {
+      blockType: 'newsletter',
+      eyebrow: 'Newsletter',
+      heading: 'Get the next drop first',
+      body: 'One email when a collection goes live. No spam, and you can leave any time.',
+      ctaLabel: 'Subscribe',
+    },
     contactForm: {
       blockType: 'contactForm',
       eyebrow: 'Contact',

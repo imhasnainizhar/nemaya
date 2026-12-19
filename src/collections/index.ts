@@ -7,6 +7,8 @@ import { AVATARS } from '@/lib/avatars'
 import { FEEDBACK_TOPICS } from '@/lib/forms'
 import { colourOptions, sizeOptions } from '@/lib/palette'
 
+import { Newsletters } from './newsletters'
+
 const slugField = {
   name: 'slug',
   type: 'text',
@@ -233,9 +235,13 @@ export const Pages: CollectionConfig = {
 
 export const Subscribers: CollectionConfig = {
   slug: 'subscribers',
-  admin: { useAsTitle: 'email' },
+  admin: { group: 'Inbox', useAsTitle: 'email', defaultColumns: ['email', 'subscribed', 'source', 'createdAt'] },
   access: { read: adminOnly, create: nobody, update: adminOnly, delete: adminOnly },
-  fields: [{ name: 'email', type: 'email', required: true, unique: true }],
+  fields: [
+    { name: 'email', type: 'email', required: true, unique: true },
+    { name: 'subscribed', type: 'checkbox', defaultValue: true, admin: { description: 'Untick to stop sending newsletters to this address.' } },
+    { name: 'source', type: 'text', admin: { readOnly: true, description: 'Where they signed up.' } },
+  ],
 }
 
 export const Feedback: CollectionConfig = {
@@ -270,4 +276,4 @@ export const Feedback: CollectionConfig = {
   ],
 }
 
-export const COLLECTIONS = [Feedback, Subscribers, Users, Sessions, LoginCodes, Media, Categories, Edits, Products, Orders, Pages]
+export const COLLECTIONS = [Feedback, Newsletters, Subscribers, Users, Sessions, LoginCodes, Media, Categories, Edits, Products, Orders, Pages]

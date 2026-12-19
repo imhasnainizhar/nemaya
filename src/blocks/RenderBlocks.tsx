@@ -7,6 +7,7 @@ import { cutoutOf, editArt, mediaUrl, productsInEdit, resolveEdits, resolveProdu
 import { HeroCampaign, HeroSlides } from './components/Heroes'
 import { CategoryTiles, CollectionsFeature, ImageBand, Lookbook, MaterialFacts, NewIn, TextSection, Ticker } from './components/HomeSections'
 import { ContactForm } from './components/ContactForm'
+import { NewsletterSignup } from './components/NewsletterSignup'
 import { ShopTheLook } from './components/ShopTheLook'
 import { BeforeAfter, BigType, CardStack, CategoryIndex, DropCountdown, ExpandingCollections, ReviewTicker, ShopByColour } from './components/MotionSections'
 
@@ -90,6 +91,8 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
       )
     case 'materialFacts':
       return <MaterialFacts heading={block.heading} facts={block.facts ?? []} />
+    case 'newsletter':
+      return <NewsletterSignup eyebrow={block.eyebrow ?? ''} heading={block.heading} body={block.body ?? ''} ctaLabel={block.ctaLabel} />
     case 'contactForm':
       return <ContactForm eyebrow={block.eyebrow ?? ''} heading={block.heading} body={block.body ?? ''} ctaLabel={block.ctaLabel} thanks={block.thanks} />
     case 'textSection':
