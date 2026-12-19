@@ -55,6 +55,8 @@ export default async function BuildPage({ searchParams }: { searchParams: Promis
         motion: settings.motion,
         style: settings.style,
         minimalGaps: settings.minimalGaps ?? false,
+        theme: settings.theme,
+        navLayout: settings.navLayout,
       }}
       initiallyUnpublished={page._status === 'draft' || settings._status === 'draft'}
       specs={BLOCK_SPECS}
