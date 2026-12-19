@@ -2530,3 +2530,26 @@ html[data-embedded='true'] :is(.look-split__media[data-editable='true'] .look-sp
     grid-template-columns: 1fr;
   }
 }
+
+/* Background video, behind the hero or band content. The product art steps aside so the clip reads clearly. */
+.bg-video {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.bg-video video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bg-video__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 10, 9, 0.35) 0%, rgba(10, 10, 9, 0.15) 40%, rgba(10, 10, 9, 0.6) 100%);
+}
+
+:is(.hero, .band)[data-video='true'] :is(.hero-slide__art, .hero-campaign__art, .band__art) {
+  display: none;
+}

@@ -5,7 +5,7 @@ import { useId, useState, type ChangeEvent, type ReactNode } from 'react'
 import type { FieldSpec } from '@/blocks/spec'
 
 export type PickOption = { id: number; title: string; image: string | null; swatch?: string }
-export type MediaOption = { id: number; url: string; alt: string }
+export type MediaOption = { id: number; url: string; alt: string; video?: boolean }
 export type EditorOptions = { products: PickOption[]; edits: PickOption[]; media: MediaOption[]; onMediaAdded: (media: MediaOption) => void }
 
 type Values = Record<string, unknown>
@@ -154,7 +154,7 @@ function FieldInput({ spec, value, onChange, options }: { spec: FieldSpec; value
         </label>
       )
     case 'upload':
-      return <MediaPicker label={spec.label} value={asNumber(value)} onChange={onChange} options={options} />
+      return <MediaPicker label={spec.label} accept={spec.accept} required={spec.required} description={spec.description} value={asNumber(value)} onChange={onChange} options={options} />
     case 'array':
       return <RowsEditor spec={spec} rows={asRows(value)} onChange={onChange} options={options} />
   }
@@ -220,10 +220,24 @@ function ManyPicker({ spec, value, onChange, choices }: { spec: Extract<FieldSpe
   )
 }
 
-function MediaPicker({ label, value, onChange, options }: { label: string; value: number | null; onChange: (value: number) => void; options: EditorOptions }) {
+type MediaPickerProps = { label: string; accept: 'image' | 'video'; required: boolean; description?: string; value: number | null; onChange: (value: number | null) => void; options: EditorOptions }
+
+/** Shows an image or a muted clip, whichever the file is. */
+function MediaThumb({ item }: { item: MediaOption }) {
+  return item.video ? (
+    <video src={item.url} muted playsInline preload="metadata" aria-label={item.alt} />
+  ) : (
+    /* eslint-disable-next-line @next/next/no-img-element -- uploaded media */
+    <img src={item.url} alt={item.alt} />
+  )
+}
+
+function MediaPicker({ label, accept, required, description, value, onChange, options }: MediaPickerProps) {
   const [open, setOpen] = useState(false)
   const [uploading, setUploading] = useState(false)
   const [error, setError] = useState('')
+  const wantsVideo = accept === 'video'
+  const library = options.media.filter((item) => Boolean(item.video) === wantsVideo)
   const current = options.media.find((item) => item.id === value)
 
   const upload = async (event: ChangeEvent<HTMLInputElement>) => {
@@ -240,10 +254,10 @@ function MediaPicker({ label, value, onChange, options }: { label: string; value
       const json: unknown = await response.json()
       const doc = typeof json === 'object' && json !== null && 'doc' in json ? json.doc : null
       if (!response.ok || typeof doc !== 'object' || doc === null || !('id' in doc) || typeof doc.id !== 'number' || !('url' in doc) || typeof doc.url !== 'string') {
-        setError('That image could not be uploaded. Use a JPG, PNG, WebP or SVG.')
+        setError(wantsVideo ? 'That clip could not be uploaded. Use an MP4 or WebM under 4 MB here, or upload bigger clips in the admin Media library.' : 'That image could not be uploaded. Use a JPG, PNG, WebP or SVG.')
         return
       }
-      const added = { id: doc.id, url: doc.url, alt: 'alt' in doc && typeof doc.alt === 'string' ? doc.alt : '' }
+      const added = { id: doc.id, url: doc.url, alt: 'alt' in doc && typeof doc.alt === 'string' ? doc.alt : '', video: wantsVideo }
       options.onMediaAdded(added)
       onChange(added.id)
     } catch {
@@ -258,12 +272,7 @@ function MediaPicker({ label, value, onChange, options }: { label: string; value
       <span className="b-label">{label}</span>
       <div className="b-media">
         <span className="b-media__current">
-          {current ? (
-            /* eslint-disable-next-line @next/next/no-img-element -- uploaded media */
-            <img src={current.url} alt={current.alt} />
-          ) : (
-            <span>No image</span>
-          )}
+          {current ? <MediaThumb item={current} /> : <span>{wantsVideo ? 'No video' : 'No image'}</span>}
         </span>
         <div className="b-media__actions">
           <button type="button" className="b-ghost" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -271,10 +280,16 @@ function MediaPicker({ label, value, onChange, options }: { label: string; value
           </button>
           <label className="b-ghost">
             {uploading ? 'Uploading…' : 'Upload'}
-            <input type="file" accept="image/*" className="visually-hidden" onChange={upload} disabled={uploading} />
+            <input type="file" accept={wantsVideo ? 'video/mp4,video/webm' : 'image/*'} className="visually-hidden" onChange={upload} disabled={uploading} />
           </label>
+          {current && !required ? (
+            <button type="button" className="b-ghost" onClick={() => onChange(null)}>
+              Remove
+            </button>
+          ) : null}
         </div>
       </div>
+      {description ? <span className="b-hint">{description}</span> : null}
       {error ? (
         <span className="b-error" role="alert">
           {error}
@@ -282,7 +297,7 @@ function MediaPicker({ label, value, onChange, options }: { label: string; value
       ) : null}
       {open ? (
         <div className="b-media__grid" role="listbox" aria-label={`${label} library`}>
-          {options.media.map((item) => (
+          {library.map((item) => (
             <button
               key={item.id}
               type="button"
@@ -293,8 +308,7 @@ function MediaPicker({ label, value, onChange, options }: { label: string; value
                 setOpen(false)
               }}
             >
-              {/* eslint-disable-next-line @next/next/no-img-element -- uploaded media */}
-              <img src={item.url} alt={item.alt} />
+              <MediaThumb item={item} />
             </button>
           ))}
         </div>

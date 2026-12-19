@@ -9,7 +9,7 @@ export type FieldSpec =
   | { kind: 'checkbox'; name: string; label: string; description?: string }
   | { kind: 'select'; name: string; label: string; required: boolean; options: { label: string; value: string }[] }
   | { kind: 'relationship'; name: string; label: string; required: boolean; relationTo: 'products' | 'edits'; hasMany: boolean; minRows?: number; maxRows?: number }
-  | { kind: 'upload'; name: string; label: string; required: boolean }
+  | { kind: 'upload'; name: string; label: string; required: boolean; accept: 'image' | 'video'; description?: string }
   | { kind: 'array'; name: string; label: string; singular: string; fields: FieldSpec[]; minRows?: number; maxRows?: number }
 
 export type BlockGroup = 'hero' | 'content' | 'motion'
@@ -117,7 +117,7 @@ const toSpec = (field: Field): FieldSpec[] => {
       ]
     }
     case 'upload':
-      return [{ ...base, kind: 'upload', required }]
+      return [{ ...base, kind: 'upload', required, accept: field.custom?.accept === 'video' ? 'video' : 'image', description: descriptionOf(field) }]
     case 'array':
       return [
         {

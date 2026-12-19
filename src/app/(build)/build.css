@@ -1471,7 +1471,7 @@
   color: var(--muted);
 }
 
-.b-media__current img {
+.b-media__current :is(img, video) {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1532,7 +1532,7 @@
   border-color: var(--build);
 }
 
-.b-media__grid img {
+.b-media__grid :is(img, video) {
   width: 100%;
   height: 100%;
   object-fit: cover;

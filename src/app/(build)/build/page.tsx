@@ -63,7 +63,7 @@ export default async function BuildPage({ searchParams }: { searchParams: Promis
       presets={presets}
       products={catalog.products.map((product) => ({ id: product.id, title: product.title, image: product.colours[0]?.image.url ?? null }))}
       edits={catalog.edits.map((edit) => ({ id: edit.id, title: edit.title, image: edit.art[0]?.url ?? null, swatch: edit.background }))}
-      media={media.docs.flatMap((doc) => (doc.url ? [{ id: doc.id, url: doc.url, alt: doc.alt }] : []))}
+      media={media.docs.flatMap((doc) => (doc.url ? [{ id: doc.id, url: doc.url, alt: doc.alt, video: Boolean(doc.mimeType?.startsWith('video/')) }] : []))}
     />
   )
 }

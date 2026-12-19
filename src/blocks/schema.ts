@@ -15,6 +15,16 @@ const fullHeight: Field = {
 }
 
 /** No default on purpose: left empty, the section takes its colours from the site's colour scheme. */
+/** An optional looping clip behind a section. Text over it turns light so it stays readable. */
+const video: Field = {
+  name: 'video',
+  type: 'upload',
+  relationTo: 'media',
+  filterOptions: { mimeType: { contains: 'video' } },
+  custom: { accept: 'video' },
+  admin: { description: 'Optional. A short, silent MP4 or WebM loop, under about 10 MB. It plays behind the section and the text turns light over it.' },
+}
+
 const hexColour = (name: string): Field => ({
   name,
   type: 'text',
@@ -33,6 +43,7 @@ export const HeroCampaign: Block = {
     { name: 'ctaLabel', type: 'text', required: true, defaultValue: 'Shop the collection' },
     { name: 'ctaEdit', type: 'relationship', relationTo: 'edits' },
     hexColour('background'),
+    video,
     fullHeight,
     {
       name: 'hotspots',
@@ -62,6 +73,7 @@ export const HeroSlides: Block = {
       ],
     },
     { name: 'autoplay', type: 'checkbox', defaultValue: true },
+    video,
     fullHeight,
   ],
 }
@@ -84,7 +96,7 @@ export const ImageBand: Block = {
   slug: 'imageBand',
   interfaceName: 'ImageBandBlock',
   labels: { singular: 'Image band', plural: 'Image bands' },
-  fields: [eyebrow('Made slow'), heading('Dyed after it is sewn'), { name: 'body', type: 'textarea' }, { name: 'edit', type: 'relationship', relationTo: 'edits' }],
+  fields: [eyebrow('Made slow'), heading('Dyed after it is sewn'), { name: 'body', type: 'textarea' }, { name: 'edit', type: 'relationship', relationTo: 'edits' }, video],
 }
 
 export const NewIn: Block = {
