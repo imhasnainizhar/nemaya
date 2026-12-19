@@ -455,6 +455,9 @@ export interface HeroCampaignBlock {
   headline: string;
   ctaLabel: string;
   ctaEdit?: (number | null) | Edit;
+  /**
+   * Leave empty to follow the colour scheme.
+   */
   background?: string | null;
   /**
    * The hero takes the full height of the screen, phones included.
@@ -608,6 +611,9 @@ export interface ShopTheLookBlock {
    */
   image?: (number | null) | Media;
   imageSide: 'left' | 'right';
+  /**
+   * Leave empty to follow the colour scheme.
+   */
   background?: string | null;
   /**
    * Drag the dots on the preview to move them.
@@ -659,7 +665,13 @@ export interface ShopByColourBlock {
         colour: 'bark' | 'sand' | 'linen' | 'moss' | 'clay' | 'stone' | 'sage' | 'ochre';
         product: number | Product;
         blurb: string;
+        /**
+         * Leave empty to follow the colour scheme.
+         */
         background?: string | null;
+        /**
+         * Leave empty to follow the colour scheme.
+         */
         ink?: string | null;
         id?: string | null;
       }[]
@@ -710,6 +722,9 @@ export interface DropCountdownBlock {
   title: string;
   goesLiveAt: string;
   note?: string | null;
+  /**
+   * Leave empty to follow the colour scheme.
+   */
   background?: string | null;
   products?: (number | Product)[] | null;
   /**

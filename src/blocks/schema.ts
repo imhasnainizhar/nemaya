@@ -14,11 +14,12 @@ const fullHeight: Field = {
   admin: { description: 'The hero takes the full height of the screen, phones included.' },
 }
 
-const hexColour = (name: string, defaultValue: string): Field => ({
+/** No default on purpose: left empty, the section takes its colours from the site's colour scheme. */
+const hexColour = (name: string): Field => ({
   name,
   type: 'text',
-  defaultValue,
   custom: { colour: true },
+  admin: { description: 'Leave empty to follow the colour scheme.' },
   validate: (value: unknown) => (value === null || value === undefined || value === '' || (typeof value === 'string' && /^#[0-9a-fA-F]{6}$/.test(value)) ? true : 'Use a colour like #2F3624'),
 })
 
@@ -31,7 +32,7 @@ export const HeroCampaign: Block = {
     { name: 'headline', type: 'text', required: true, defaultValue: 'Earth Tones' },
     { name: 'ctaLabel', type: 'text', required: true, defaultValue: 'Shop the collection' },
     { name: 'ctaEdit', type: 'relationship', relationTo: 'edits' },
-    hexColour('background', '#2F3624'),
+    hexColour('background'),
     fullHeight,
     {
       name: 'hotspots',
@@ -130,7 +131,7 @@ export const ShopTheLook: Block = {
         { label: 'Right', value: 'right' },
       ],
     },
-    hexColour('background', '#DCE3D3'),
+    hexColour('background'),
     {
       name: 'spots',
       type: 'array',
@@ -166,8 +167,8 @@ export const ShopByColour: Block = {
         { name: 'colour', type: 'select', options: colourOptions, required: true },
         product(),
         { name: 'blurb', type: 'textarea', required: true },
-        hexColour('background', '#DDE3D2'),
-        hexColour('ink', '#2F3624'),
+        hexColour('background'),
+        hexColour('ink'),
       ],
     },
   ],
@@ -196,7 +197,7 @@ export const DropCountdown: Block = {
     { name: 'title', type: 'text', required: true },
     { name: 'goesLiveAt', type: 'date', required: true, admin: { date: { pickerAppearance: 'dayAndTime' } } },
     { name: 'note', type: 'text' },
-    hexColour('background', '#2F3624'),
+    hexColour('background'),
     { name: 'products', type: 'relationship', relationTo: 'products', hasMany: true, maxRows: 3 },
   ],
 }

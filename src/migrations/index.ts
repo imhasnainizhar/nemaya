@@ -5,6 +5,7 @@ import * as migration_20261219_153537_add_theme_nav_branding from './20261219_15
 import * as migration_20261219_155935_user_avatar from './20261219_155935_user_avatar';
 import * as migration_20261219_160204_contact_feedback from './20261219_160204_contact_feedback';
 import * as migration_20261219_160542_newsletter from './20261219_160542_newsletter';
+import * as migration_20261219_161648_colours_follow_theme from './20261219_161648_colours_follow_theme';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261219_160542_newsletter.up,
     down: migration_20261219_160542_newsletter.down,
-    name: '20261219_160542_newsletter'
+    name: '20261219_160542_newsletter',
+  },
+  {
+    up: migration_20261219_161648_colours_follow_theme.up,
+    down: migration_20261219_161648_colours_follow_theme.down,
+    name: '20261219_161648_colours_follow_theme'
   },
 ];
