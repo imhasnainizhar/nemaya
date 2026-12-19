@@ -8,6 +8,7 @@ import type { BlockGroup, BlockSpec } from '@/blocks/spec'
 
 import { FieldList, newRowId, type EditorOptions, type MediaOption, type PickOption } from './FieldEditor'
 import { PreviewMessage } from './messages'
+import { SectionIcon } from './SectionIcon'
 
 export type EditorBlock = { id: string; blockType: string; hidden?: boolean | null } & Record<string, unknown>
 
@@ -453,7 +454,7 @@ export function BuildEditor({ page, pages, initialLayout, initialSettings, initi
             <li key={spec.slug} style={{ '--i': index } as CSSProperties}>
               <button type="button" className="b-lib-item" onClick={() => addBlock(spec.slug)}>
                 <span className="b-lib-item__thumb" data-group={spec.group} aria-hidden>
-                  {spec.label.slice(0, 1)}
+                  <SectionIcon slug={spec.slug} />
                 </span>
                 <span className="b-lib-item__text">
                   <span className="b-lib-item__name">

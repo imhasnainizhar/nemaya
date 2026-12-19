@@ -50,7 +50,7 @@ export default async function AccountPage({ searchParams }: { searchParams: Prom
     <AccountView
       key={initialTab}
       initialTab={initialTab}
-      profile={{ name: viewer.name ?? '', email: viewer.email, newsletter: Boolean(viewer.newsletter), isAdmin: viewer.role === 'admin' }}
+      profile={{ name: viewer.name ?? '', avatar: viewer.avatar ?? null, email: viewer.email, newsletter: Boolean(viewer.newsletter), isAdmin: viewer.role === 'admin' }}
       orders={accountOrders}
       wishlist={wishlist}
       currency={settings.currency}

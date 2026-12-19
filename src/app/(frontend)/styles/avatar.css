@@ -1,0 +1,210 @@
+/* Animated profile pictures. Each part loops on its own; the calm setting and reduced-motion rules in base.css hold them still. */
+.avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--moss-dark);
+  color: #f2f0e9;
+  font-family: var(--font-display);
+  font-weight: 500;
+}
+
+.avatar svg {
+  display: block;
+}
+
+.avatar svg * {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.av-blink {
+  animation: av-blink 4.6s infinite;
+}
+
+.av-look {
+  animation: av-look 5.2s ease-in-out infinite;
+}
+
+.av-twitch {
+  transform-origin: 50% 100%;
+  animation: av-twitch 5s ease-in-out infinite;
+}
+
+.av-wiggle {
+  animation: av-wiggle 2.6s ease-in-out infinite;
+}
+
+.av-puff {
+  animation: av-puff 2.2s ease-in-out infinite;
+}
+
+.av-spin {
+  animation: av-spin 14s linear infinite;
+}
+
+.av-smile {
+  animation: av-smile 3.4s ease-in-out infinite;
+}
+
+.av-rise {
+  animation: av-rise 4s ease-in-out infinite;
+}
+
+.av-drift {
+  animation: av-drift 7s ease-in-out infinite;
+}
+
+.av-sway {
+  transform-origin: 50% 100%;
+  animation: av-sway 3.4s ease-in-out infinite;
+}
+
+@keyframes av-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  96% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes av-look {
+  0%,
+  20%,
+  100% {
+    transform: translateX(0);
+  }
+  35%,
+  55% {
+    transform: translateX(-1.6px);
+  }
+  70%,
+  85% {
+    transform: translateX(1.6px);
+  }
+}
+
+@keyframes av-twitch {
+  0%,
+  86%,
+  100% {
+    transform: rotate(0);
+  }
+  90% {
+    transform: rotate(-9deg);
+  }
+  94% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes av-wiggle {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+@keyframes av-puff {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.22, 1.14);
+  }
+}
+
+@keyframes av-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes av-smile {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.12) translateY(0.6px);
+  }
+}
+
+@keyframes av-rise {
+  0%,
+  100% {
+    transform: translateY(2px);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@keyframes av-drift {
+  0%,
+  100% {
+    transform: translateX(-6px);
+  }
+  50% {
+    transform: translateX(22px);
+  }
+}
+
+@keyframes av-sway {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+
+.avatar-picker {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(84px, 1fr));
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.avatar-picker legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.avatar-picker button {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px 6px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: transparent;
+  font-size: 13px;
+  color: var(--muted);
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease,
+    transform 300ms var(--ease-out);
+}
+
+.avatar-picker button:hover {
+  transform: translateY(-2px);
+}
+
+.avatar-picker button[aria-pressed='true'] {
+  border-color: var(--ink);
+  background: var(--wash);
+  color: var(--ink);
+}

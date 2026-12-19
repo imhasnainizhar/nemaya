@@ -67,6 +67,8 @@ export interface Config {
   };
   blocks: {};
   collections: {
+    feedback: Feedback;
+    newsletters: Newsletter;
     subscribers: Subscriber;
     users: User;
     sessions: Session;
@@ -84,6 +86,8 @@ export interface Config {
   };
   collectionsJoins: {};
   collectionsSelect: {
+    feedback: FeedbackSelect<false> | FeedbackSelect<true>;
+    newsletters: NewslettersSelect<false> | NewslettersSelect<true>;
     subscribers: SubscribersSelect<false> | SubscribersSelect<true>;
     users: UsersSelect<false> | UsersSelect<true>;
     sessions: SessionsSelect<false> | SessionsSelect<true>;
@@ -139,11 +143,64 @@ export interface UserAuthOperations {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "feedback".
+ */
+export interface Feedback {
+  id: number;
+  subject?: string | null;
+  name: string;
+  email: string;
+  topic: 'feedback' | 'order' | 'product' | 'other';
+  message: string;
+  status: 'new' | 'handled';
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletters".
+ */
+export interface Newsletter {
+  id: number;
+  subject: string;
+  /**
+   * The grey preview line most inboxes show after the subject.
+   */
+  preheader?: string | null;
+  /**
+   * Plain text. A blank line starts a new paragraph.
+   */
+  body: string;
+  /**
+   * Leave the button address empty for no button.
+   */
+  ctaLabel?: string | null;
+  /**
+   * A path on the shop like /collections/earth-tones, or a full https:// address.
+   */
+  ctaUrl?: string | null;
+  status: 'draft' | 'sending' | 'sent';
+  sentAt?: string | null;
+  recipientCount?: number | null;
+  failedCount?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers".
  */
 export interface Subscriber {
   id: number;
   email: string;
+  /**
+   * Untick to stop sending newsletters to this address.
+   */
+  subscribed?: boolean | null;
+  /**
+   * Where they signed up.
+   */
+  source?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -155,6 +212,10 @@ export interface User {
   id: number;
   email: string;
   name?: string | null;
+  /**
+   * The animated profile picture the customer chose. Empty shows their initials.
+   */
+  avatar?: ('fox' | 'owl' | 'bear' | 'frog' | 'cat' | 'sun' | 'mountain' | 'leaf') | null;
   role: 'customer' | 'admin';
   wishlist?: (number | Product)[] | null;
   newsletter?: boolean | null;
@@ -359,6 +420,8 @@ export interface Page {
         | ReviewTickerBlock
         | CardStackBlock
         | BigTypeBlock
+        | ContactFormBlock
+        | NewsletterBlock
       )[]
     | null;
   updatedAt: string;
@@ -754,6 +817,41 @@ export interface BigTypeBlock {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactFormBlock".
+ */
+export interface ContactFormBlock {
+  eyebrow?: string | null;
+  heading: string;
+  body?: string | null;
+  ctaLabel: string;
+  thanks: string;
+  /**
+   * Hide this section on the live site.
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'contactForm';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsletterBlock".
+ */
+export interface NewsletterBlock {
+  eyebrow?: string | null;
+  heading: string;
+  body?: string | null;
+  ctaLabel: string;
+  /**
+   * Hide this section on the live site.
+   */
+  hidden?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'newsletter';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -776,6 +874,14 @@ export interface PayloadKv {
 export interface PayloadLockedDocument {
   id: number;
   document?:
+    | ({
+        relationTo: 'feedback';
+        value: number | Feedback;
+      } | null)
+    | ({
+        relationTo: 'newsletters';
+        value: number | Newsletter;
+      } | null)
     | ({
         relationTo: 'subscribers';
         value: number | Subscriber;
@@ -860,10 +966,43 @@ export interface PayloadMigration {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "feedback_select".
+ */
+export interface FeedbackSelect<T extends boolean = true> {
+  subject?: T;
+  name?: T;
+  email?: T;
+  topic?: T;
+  message?: T;
+  status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "newsletters_select".
+ */
+export interface NewslettersSelect<T extends boolean = true> {
+  subject?: T;
+  preheader?: T;
+  body?: T;
+  ctaLabel?: T;
+  ctaUrl?: T;
+  status?: T;
+  sentAt?: T;
+  recipientCount?: T;
+  failedCount?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "subscribers_select".
  */
 export interface SubscribersSelect<T extends boolean = true> {
   email?: T;
+  subscribed?: T;
+  source?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -874,6 +1013,7 @@ export interface SubscribersSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   email?: T;
   name?: T;
+  avatar?: T;
   role?: T;
   wishlist?: T;
   newsletter?: T;
@@ -1052,6 +1192,8 @@ export interface PagesSelect<T extends boolean = true> {
         reviewTicker?: T | ReviewTickerBlockSelect<T>;
         cardStack?: T | CardStackBlockSelect<T>;
         bigType?: T | BigTypeBlockSelect<T>;
+        contactForm?: T | ContactFormBlockSelect<T>;
+        newsletter?: T | NewsletterBlockSelect<T>;
       };
   updatedAt?: T;
   createdAt?: T;
@@ -1346,6 +1488,33 @@ export interface BigTypeBlockSelect<T extends boolean = true> {
         label?: T;
         id?: T;
       };
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ContactFormBlock_select".
+ */
+export interface ContactFormBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  ctaLabel?: T;
+  thanks?: T;
+  hidden?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "NewsletterBlock_select".
+ */
+export interface NewsletterBlockSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  ctaLabel?: T;
   hidden?: T;
   id?: T;
   blockName?: T;

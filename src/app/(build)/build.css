@@ -526,6 +526,352 @@
   animation: b-pan 2.4s linear infinite;
 }
 
+.si {
+  overflow: hidden;
+}
+
+.si [class^='si-'] {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.si .si-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.si .si-solid {
+  fill: var(--tile);
+}
+
+.b-lib-item__thumb[data-group='hero'] .si .si-solid {
+  fill: color-mix(in srgb, #dde3d2 25%, transparent);
+}
+
+.si .si-ring {
+  opacity: 0.5;
+}
+
+.si .si-glint {
+  fill: currentColor;
+  stroke: none;
+  opacity: 0.35;
+}
+
+/* Each part holds its pose until the row is hovered or focused, then loops. --d staggers the parts. */
+.b-lib-item:is(:hover, :focus-visible) .si [class^='si-'] {
+  animation-duration: 1.6s;
+  animation-iteration-count: infinite;
+  animation-timing-function: var(--ease-panel);
+  animation-delay: var(--d, 0ms);
+}
+
+.b-lib-item:is(:hover, :focus-visible) .si-pulse {
+  animation-name: si-pulse;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-slide {
+  animation-name: si-slide;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-marquee {
+  animation-name: si-marquee;
+  animation-duration: 2.4s;
+  animation-timing-function: linear;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-marqueer {
+  animation-name: si-marqueer;
+  animation-duration: 2.4s;
+  animation-timing-function: linear;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-pop {
+  animation-name: si-pop;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-sweep {
+  animation-name: si-sweep;
+  animation-timing-function: ease-in-out;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-spin {
+  animation-name: si-spin;
+  animation-timing-function: linear;
+  animation-duration: 2.4s;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-slow {
+  animation-duration: 6s;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-fanl {
+  animation-name: si-fanl;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-fanr {
+  animation-name: si-fanr;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-rise {
+  animation-name: si-rise;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-popin {
+  animation-name: si-popin;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-growy {
+  animation-name: si-growy;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-growx {
+  animation-name: si-growx;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-colour {
+  animation-name: si-colour;
+  animation-duration: 3s;
+  animation-timing-function: steps(1, end);
+}
+.b-lib-item:is(:hover, :focus-visible) .si-colour-stroke {
+  animation-name: si-colour-stroke;
+  animation-duration: 3s;
+  animation-timing-function: steps(1, end);
+}
+.b-lib-item:is(:hover, :focus-visible) .si-widen {
+  animation-name: si-widen;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-squeeze {
+  animation-name: si-squeeze;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-drift {
+  animation-name: si-drift;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-compare {
+  animation-name: si-compare;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-swing {
+  animation-name: si-swing;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-wave {
+  animation-name: si-wave;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-flap {
+  animation-name: si-flap;
+}
+.b-lib-item:is(:hover, :focus-visible) .si-fly {
+  animation-name: si-fly;
+}
+
+@keyframes si-pulse {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  80%,
+  100% {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+@keyframes si-slide {
+  0%,
+  25% {
+    transform: translateX(0);
+  }
+  70%,
+  100% {
+    transform: translateX(-14px);
+  }
+}
+@keyframes si-marquee {
+  to {
+    transform: translateX(-23px);
+  }
+}
+@keyframes si-marqueer {
+  to {
+    transform: translateX(12px);
+  }
+}
+@keyframes si-pop {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.18);
+  }
+}
+@keyframes si-sweep {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(40px);
+  }
+}
+@keyframes si-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes si-fanl {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(-14deg);
+  }
+}
+@keyframes si-fanr {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  50% {
+    transform: rotate(14deg);
+  }
+}
+@keyframes si-rise {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+@keyframes si-popin {
+  0%,
+  20% {
+    transform: scale(0);
+    opacity: 0;
+  }
+  45%,
+  85% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+@keyframes si-growy {
+  0%,
+  100% {
+    transform: scaleY(0.35);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes si-growx {
+  0% {
+    transform: scaleX(0);
+  }
+  45%,
+  85% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(0);
+  }
+}
+@keyframes si-colour {
+  0% {
+    fill: #4a5536;
+  }
+  33% {
+    fill: #b5643c;
+  }
+  66% {
+    fill: #c99a4b;
+  }
+}
+@keyframes si-colour-stroke {
+  0% {
+    stroke: #4a5536;
+  }
+  33% {
+    stroke: #b5643c;
+  }
+  66% {
+    stroke: #c99a4b;
+  }
+}
+@keyframes si-widen {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(1.5);
+  }
+}
+@keyframes si-squeeze {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.55);
+  }
+}
+@keyframes si-drift {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(-6px, 8px) rotate(-6deg);
+  }
+}
+@keyframes si-compare {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(7px);
+  }
+}
+@keyframes si-swing {
+  0%,
+  20% {
+    transform: translate(0, 0) rotate(0);
+  }
+  60%,
+  100% {
+    transform: translate(12px, 2px) rotate(22deg);
+    opacity: 0;
+  }
+}
+@keyframes si-wave {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes si-flap {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(-0.8);
+  }
+}
+@keyframes si-fly {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(5px, -5px) rotate(-6deg);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .b-lib-item:is(:hover, :focus-visible) .si [class^='si-'] {
+    animation: none;
+  }
+}
+
 .b-lib-item__text {
   flex: 1;
   min-width: 0;

@@ -1387,20 +1387,6 @@ input[role='switch']:checked::after {
   min-width: 0;
 }
 
-.account__avatar {
-  flex: none;
-  width: 56px;
-  height: 56px;
-  display: grid;
-  place-items: center;
-  border-radius: 999px;
-  background: var(--moss-dark);
-  color: #f2f0e9;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 500;
-}
-
 .account__ident {
   display: flex;
   flex-direction: column;

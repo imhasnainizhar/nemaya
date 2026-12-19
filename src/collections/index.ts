@@ -3,7 +3,11 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly, adminOrOwner, adminOrSelf, anyone, nobody, publishedOrAdmin, adminFieldOnly } from '@/access'
 import { emailCodeStrategy } from '@/auth/strategy'
 import { PAGE_BLOCKS } from '@/blocks/schema'
+import { AVATARS } from '@/lib/avatars'
+import { FEEDBACK_TOPICS } from '@/lib/forms'
 import { colourOptions, sizeOptions } from '@/lib/palette'
+
+import { Newsletters } from './newsletters'
 
 const slugField = {
   name: 'slug',
@@ -23,6 +27,12 @@ export const Users: CollectionConfig = {
   fields: [
     { name: 'email', type: 'email', required: true, unique: true, index: true },
     { name: 'name', type: 'text' },
+    {
+      name: 'avatar',
+      type: 'select',
+      options: AVATARS.map(({ key, label }) => ({ label, value: key })),
+      admin: { description: 'The animated profile picture the customer chose. Empty shows their initials.' },
+    },
     {
       name: 'role',
       type: 'select',
@@ -225,9 +235,45 @@ export const Pages: CollectionConfig = {
 
 export const Subscribers: CollectionConfig = {
   slug: 'subscribers',
-  admin: { useAsTitle: 'email' },
+  admin: { group: 'Inbox', useAsTitle: 'email', defaultColumns: ['email', 'subscribed', 'source', 'createdAt'] },
   access: { read: adminOnly, create: nobody, update: adminOnly, delete: adminOnly },
-  fields: [{ name: 'email', type: 'email', required: true, unique: true }],
+  fields: [
+    { name: 'email', type: 'email', required: true, unique: true },
+    { name: 'subscribed', type: 'checkbox', defaultValue: true, admin: { description: 'Untick to stop sending newsletters to this address.' } },
+    { name: 'source', type: 'text', admin: { readOnly: true, description: 'Where they signed up.' } },
+  ],
 }
 
-export const COLLECTIONS = [Subscribers, Users, Sessions, LoginCodes, Media, Categories, Edits, Products, Orders, Pages]
+export const Feedback: CollectionConfig = {
+  slug: 'feedback',
+  labels: { singular: 'Message', plural: 'Messages' },
+  admin: { group: 'Inbox', useAsTitle: 'subject', defaultColumns: ['subject', 'name', 'email', 'topic', 'status', 'createdAt'] },
+  defaultSort: '-createdAt',
+  // Visitors write through the contact form's server action, never through the API.
+  access: { read: adminOnly, create: nobody, update: adminOnly, delete: adminOnly },
+  fields: [
+    {
+      name: 'subject',
+      type: 'text',
+      admin: { hidden: true },
+      hooks: { beforeValidate: [({ siblingData }) => `${siblingData?.name ?? 'Someone'} · ${siblingData?.topic ?? 'message'}`] },
+    },
+    { name: 'name', type: 'text', required: true, maxLength: 80 },
+    { name: 'email', type: 'email', required: true },
+    { name: 'topic', type: 'select', required: true, defaultValue: 'feedback', options: FEEDBACK_TOPICS.map(({ value, label }) => ({ label, value })) },
+    { name: 'message', type: 'textarea', required: true, maxLength: 2000 },
+    {
+      name: 'status',
+      type: 'select',
+      required: true,
+      defaultValue: 'new',
+      options: [
+        { label: 'New', value: 'new' },
+        { label: 'Handled', value: 'handled' },
+      ],
+      admin: { position: 'sidebar' },
+    },
+  ],
+}
+
+export const COLLECTIONS = [Feedback, Newsletters, Subscribers, Users, Sessions, LoginCodes, Media, Categories, Edits, Products, Orders, Pages]

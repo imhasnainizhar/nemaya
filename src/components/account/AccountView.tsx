@@ -4,9 +4,11 @@ import Link from 'next/link'
 import { useState, useTransition, type CSSProperties, type FormEvent } from 'react'
 
 import { toggleWishlist, updateProfile, type FormState } from '@/app/(frontend)/actions'
+import { Avatar } from '@/components/account/Avatar'
 import { ArrowIcon, CloseIcon, HeartIcon } from '@/components/icons'
 import { Sheet } from '@/components/Sheet'
 import type { ShopProduct } from '@/lib/catalog'
+import { AVATARS } from '@/lib/avatars'
 import { formatMoney } from '@/lib/money'
 
 export type AccountTab = 'orders' | 'wishlist' | 'settings'
@@ -29,7 +31,7 @@ export type AccountOrder = {
 
 type Props = {
   initialTab: AccountTab
-  profile: { name: string; email: string; newsletter: boolean; isAdmin: boolean }
+  profile: { name: string; avatar: string | null; email: string; newsletter: boolean; isAdmin: boolean }
   orders: AccountOrder[]
   wishlist: ShopProduct[]
   currency: string
@@ -50,6 +52,7 @@ export function AccountView({ initialTab, profile, orders, wishlist: initialWish
   const [wishlist, setWishlist] = useState(initialWishlist)
   const [name, setName] = useState(profile.name)
   const [newsletter, setNewsletter] = useState(profile.newsletter)
+  const [avatar, setAvatar] = useState(profile.avatar)
   const [saveState, setSaveState] = useState<FormState>({ status: 'idle' })
   const [saving, startSaving] = useTransition()
   const [, startRemoving] = useTransition()
@@ -71,13 +74,13 @@ export function AccountView({ initialTab, profile, orders, wishlist: initialWish
     })
   }
 
-  const save = (next: { name: string; newsletter: boolean }) => {
+  const save = (next: { name: string; newsletter: boolean; avatar: string | null }) => {
     startSaving(async () => setSaveState(await updateProfile(next)))
   }
 
   const onProfile = (event: FormEvent) => {
     event.preventDefault()
-    save({ name, newsletter })
+    save({ name, newsletter, avatar })
   }
 
   const tabs: { id: AccountTab; label: string; count: string }[] = [
@@ -99,9 +102,7 @@ export function AccountView({ initialTab, profile, orders, wishlist: initialWish
     <div className="page-width account">
       <aside className="account__side">
         <div className="account__who rise">
-          <span className="account__avatar" aria-hidden>
-            {initials(name, profile.email)}
-          </span>
+          <Avatar avatar={avatar} initials={initials(name, profile.email)} />
           <span className="account__ident">
             <span>{name || 'Your account'}</span>
             <span>{profile.email}</span>
@@ -216,6 +217,24 @@ export function AccountView({ initialTab, profile, orders, wishlist: initialWish
             <h1 className="display">Settings</h1>
             <form className="card-box" onSubmit={onProfile}>
               <h2 className="display">Profile</h2>
+              <fieldset className="avatar-picker">
+                <legend>Profile picture</legend>
+                {AVATARS.map((item) => (
+                  <button
+                    key={item.key}
+                    type="button"
+                    aria-pressed={avatar === item.key}
+                    onClick={() => {
+                      const next = avatar === item.key ? null : item.key
+                      setAvatar(next)
+                      save({ name, newsletter, avatar: next })
+                    }}
+                  >
+                    <Avatar avatar={item.key} initials="" size={56} />
+                    {item.label}
+                  </button>
+                ))}
+              </fieldset>
               <label className="field">
                 Name
                 <input className="input" value={name} onChange={(event) => setName(event.target.value)} autoComplete="name" maxLength={80} />
@@ -246,7 +265,7 @@ export function AccountView({ initialTab, profile, orders, wishlist: initialWish
                   checked={newsletter}
                   onChange={(event) => {
                     setNewsletter(event.target.checked)
-                    save({ name, newsletter: event.target.checked })
+                    save({ name, newsletter: event.target.checked, avatar })
                   }}
                 />
               </label>
