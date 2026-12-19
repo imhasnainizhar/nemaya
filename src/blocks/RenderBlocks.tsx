@@ -36,6 +36,7 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           autoplay={block.autoplay ?? true}
           calm={ctx.calm}
           fullHeight={block.fullHeight ?? false}
+          video={mediaUrl(block.video)}
         />
       )
     case 'heroCampaign': {
@@ -47,6 +48,8 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
           ctaLabel={block.ctaLabel}
           ctaHref={edit ? `/collections/${edit.slug}` : '/shop'}
           background={block.background ?? undefined}
+          video={mediaUrl(block.video)}
+          calm={ctx.calm}
           art={edit ? editArt(ctx, edit, 3) : []}
           hotspots={(block.hotspots ?? []).flatMap((spot, slot) => {
             const [product] = resolveProducts(ctx, [spot.product])
@@ -64,7 +67,7 @@ export function renderBlock(block: PageBlock, ctx: BlockContext): ReactNode {
       return <CategoryTiles heading={block.heading} categories={categoryRows(ctx)} total={ctx.catalog.products.length} />
     case 'imageBand': {
       const [edit] = resolveEdits(ctx, [block.edit])
-      return <ImageBand eyebrow={block.eyebrow ?? ''} heading={block.heading} body={block.body ?? ''} edit={edit ?? null} art={edit ? editArt(ctx, edit, 3) : []} />
+      return <ImageBand eyebrow={block.eyebrow ?? ''} heading={block.heading} body={block.body ?? ''} edit={edit ?? null} art={edit ? editArt(ctx, edit, 3) : []} video={mediaUrl(block.video)} calm={ctx.calm} />
     }
     case 'newIn':
       return <NewIn heading={block.heading} products={[...ctx.catalog.products].sort((a, b) => b.releasedAt.localeCompare(a.releasedAt)).slice(0, block.limit ?? 8)} currency={ctx.currency} layout={block.layout === 'grid' ? 'grid' : 'swiper'} clip={block.clipOverflow ?? false} />

@@ -7,6 +7,7 @@ import type { ShopCategory, ShopEdit, ShopProduct } from '@/lib/catalog'
 import { formatMoney } from '@/lib/money'
 
 import { CountUp } from './CountUp'
+import { BackgroundVideo } from './BackgroundVideo'
 import { Rail } from './Rail'
 
 export function Ticker({ items }: { items: string[] }) {
@@ -70,10 +71,16 @@ export function CategoryTiles({ heading, categories, total }: { heading: string;
   )
 }
 
-export function ImageBand({ eyebrow, heading, body, edit, art }: { eyebrow: string; heading: string; body: string; edit: ShopEdit | null; art: string[] }) {
+export function ImageBand({ eyebrow, heading, body, edit, art, video, calm }: { eyebrow: string; heading: string; body: string; edit: ShopEdit | null; art: string[]; video?: string | null; calm?: boolean }) {
   const [first, ...rest] = heading.split('. ')
   return (
-    <section className="band" aria-labelledby="band-title" style={{ background: edit?.background ?? 'var(--ink)', color: edit?.ink ?? 'var(--ground)' }}>
+    <section
+      className="band"
+      aria-labelledby="band-title"
+      data-video={Boolean(video)}
+      style={video ? { background: '#151412', color: '#F7F6F3' } : { background: edit?.background ?? 'var(--ink)', color: edit?.ink ?? 'var(--ground)' }}
+    >
+      {video ? <BackgroundVideo src={video} calm={calm} /> : null}
       <div className="band__art drift" aria-hidden>
         {art.map((src, index) => (
           /* eslint-disable-next-line @next/next/no-img-element -- SVG product art */
@@ -83,7 +90,7 @@ export function ImageBand({ eyebrow, heading, body, edit, art }: { eyebrow: stri
       <div className="page-width band__inner">
         <div className="band__copy">
           {eyebrow ? (
-            <p className="eyebrow reveal" style={{ color: edit?.muted }}>
+            <p className="eyebrow reveal" style={{ color: video ? undefined : edit?.muted }}>
               {eyebrow}
             </p>
           ) : null}
@@ -98,13 +105,13 @@ export function ImageBand({ eyebrow, heading, body, edit, art }: { eyebrow: stri
             )}
           </h2>
           {body ? (
-            <p className="band__body reveal" style={{ color: edit?.muted }}>
+            <p className="band__body reveal" style={{ color: video ? undefined : edit?.muted }}>
               {body}
             </p>
           ) : null}
         </div>
         {edit ? (
-          <Link href={`/collections/${edit.slug}`} className="btn reveal" style={{ background: edit.ink, color: edit.background }}>
+          <Link href={`/collections/${edit.slug}`} className="btn reveal" style={video ? { background: '#F7F6F3', color: '#151412' } : { background: edit.ink, color: edit.background }}>
             Shop {edit.title} <ArrowIcon size={18} />
           </Link>
         ) : null}

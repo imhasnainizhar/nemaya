@@ -5,6 +5,8 @@ import { useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { ArrowIcon } from '@/components/icons'
 import { usePrefersReducedMotion } from '@/components/useMotion'
+
+import { BackgroundVideo } from './BackgroundVideo'
 import type { ShopEdit, ShopProduct } from '@/lib/catalog'
 import { formatMoney } from '@/lib/money'
 
@@ -25,18 +27,25 @@ const useMastheadColours = (ink: string, ground: string) => {
 
 type Slide = { edit: ShopEdit; art: string[] }
 
-export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight }: { slides: Slide[]; seconds: number; autoplay: boolean; calm: boolean; fullHeight: boolean }) {
+export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight, video }: { slides: Slide[]; seconds: number; autoplay: boolean; calm: boolean; fullHeight: boolean; video?: string | null }) {
   const reduced = usePrefersReducedMotion()
   const [index, setIndex] = useState(0)
   const [userPaused, setUserPaused] = useState<boolean | null>(null)
   const paused = userPaused ?? (!autoplay || calm || reduced)
   const current = slides[index] ?? slides[0]
-  useMastheadColours(current?.edit.ink ?? '#F7F6F3', current?.edit.background ?? '#151412')
+  useMastheadColours(video ? '#F7F6F3' : (current?.edit.ink ?? '#F7F6F3'), video ? '#151412' : (current?.edit.background ?? '#151412'))
   if (!current) return null
   const count = String(slides.length).padStart(2, '0')
 
   return (
-    <section className={`hero hero--slides${fullHeight ? ' hero--full' : ''}`} aria-roledescription="carousel" aria-label="Collections" style={{ background: current.edit.background, color: current.edit.ink }}>
+    <section
+      className={`hero hero--slides${fullHeight ? ' hero--full' : ''}`}
+      aria-roledescription="carousel"
+      aria-label="Collections"
+      data-video={Boolean(video)}
+      style={video ? { background: '#151412', color: '#F7F6F3' } : { background: current.edit.background, color: current.edit.ink }}
+    >
+      {video ? <BackgroundVideo src={video} calm={calm} /> : null}
       {slides.map(({ edit, art }, slideIndex) => {
         const active = slideIndex === index
         return (
@@ -48,16 +57,16 @@ export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight }: { sl
               ))}
             </div>
             <div className="page-width hero-slide__text">
-              <p className="eyebrow" style={{ color: edit.muted }}>
+              <p className="eyebrow" style={{ color: video ? undefined : edit.muted }}>
                 {String(slideIndex + 1).padStart(2, '0')} / {count} · {edit.season}
               </p>
               <div className="hero-slide__clip">
                 {slideIndex === 0 ? <h1 className="display hero-slide__title">{edit.title}</h1> : <h2 className="display hero-slide__title">{edit.title}</h2>}
               </div>
-              <p className="hero-slide__desc" style={{ color: edit.muted }}>
+              <p className="hero-slide__desc" style={{ color: video ? undefined : edit.muted }}>
                 {edit.description}
               </p>
-              <Link href={`/collections/${edit.slug}`} className="btn hero-slide__cta" style={{ background: edit.ink, color: edit.background }}>
+              <Link href={`/collections/${edit.slug}`} className="btn hero-slide__cta" style={video ? { background: '#F7F6F3', color: '#151412' } : { background: edit.ink, color: edit.background }}>
                 Shop {edit.title} <ArrowIcon size={18} />
               </Link>
             </div>
@@ -103,9 +112,9 @@ export function HeroSlides({ slides, seconds, autoplay, calm, fullHeight }: { sl
 
 type Hotspot = SpotPosition & { product: ShopProduct }
 
-type CampaignProps = { eyebrow: string; headline: string; ctaLabel: string; ctaHref: string; background?: string; art: string[]; hotspots: Hotspot[]; currency: string; fullHeight: boolean; editable: boolean }
+type CampaignProps = { eyebrow: string; headline: string; ctaLabel: string; ctaHref: string; background?: string; video?: string | null; calm?: boolean; art: string[]; hotspots: Hotspot[]; currency: string; fullHeight: boolean; editable: boolean }
 
-export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background, art, hotspots, currency, fullHeight, editable }: CampaignProps) {
+export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background, video, calm, art, hotspots, currency, fullHeight, editable }: CampaignProps) {
   const [open, setOpen] = useState<number | null>(0)
   const root = useRef<HTMLElement>(null)
   const layer = useRef<HTMLDivElement>(null)
@@ -131,7 +140,8 @@ export function HeroCampaign({ eyebrow, headline, ctaLabel, ctaHref, background,
   const words = headline.split(' ')
 
   return (
-    <section ref={root} className={`hero hero--campaign${fullHeight ? ' hero--full' : ''}`} aria-labelledby="hero-campaign-title" style={{ background: background ?? 'var(--moss-dark)' }}>
+    <section ref={root} className={`hero hero--campaign${fullHeight ? ' hero--full' : ''}`} aria-labelledby="hero-campaign-title" data-video={Boolean(video)} style={{ background: background ?? 'var(--moss-dark)' }}>
+      {video ? <BackgroundVideo src={video} calm={calm} /> : null}
       <div className="hero-campaign__art" aria-hidden>
         {art.map((src, artIndex) => (
           /* eslint-disable-next-line @next/next/no-img-element -- SVG product art */

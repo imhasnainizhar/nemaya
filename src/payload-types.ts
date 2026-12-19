@@ -306,6 +306,10 @@ export interface Edit {
 export interface Media {
   id: number;
   alt: string;
+  /**
+   * Who made it and where it came from, for stock photos and clips.
+   */
+  credit?: string | null;
   prefix?: string | null;
   _objectKey?: string | null;
   updatedAt: string;
@@ -460,6 +464,10 @@ export interface HeroCampaignBlock {
    */
   background?: string | null;
   /**
+   * Optional. A short, silent MP4 or WebM loop, under about 10 MB. It plays behind the section and the text turns light over it.
+   */
+  video?: (number | null) | Media;
+  /**
    * The hero takes the full height of the screen, phones included.
    */
   fullHeight?: boolean | null;
@@ -490,6 +498,10 @@ export interface HeroSlidesBlock {
   slides: (number | Edit)[];
   seconds: '4' | '6' | '8';
   autoplay?: boolean | null;
+  /**
+   * Optional. A short, silent MP4 or WebM loop, under about 10 MB. It plays behind the section and the text turns light over it.
+   */
+  video?: (number | null) | Media;
   /**
    * The hero takes the full height of the screen, phones included.
    */
@@ -544,6 +556,10 @@ export interface ImageBandBlock {
   heading: string;
   body?: string | null;
   edit?: (number | null) | Edit;
+  /**
+   * Optional. A short, silent MP4 or WebM loop, under about 10 MB. It plays behind the section and the text turns light over it.
+   */
+  video?: (number | null) | Media;
   /**
    * Hide this section on the live site.
    */
@@ -1070,6 +1086,7 @@ export interface LoginCodesSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  credit?: T;
   prefix?: T;
   _objectKey?: T;
   updatedAt?: T;
@@ -1240,6 +1257,7 @@ export interface HeroCampaignBlockSelect<T extends boolean = true> {
   ctaLabel?: T;
   ctaEdit?: T;
   background?: T;
+  video?: T;
   fullHeight?: T;
   hotspots?:
     | T
@@ -1261,6 +1279,7 @@ export interface HeroSlidesBlockSelect<T extends boolean = true> {
   slides?: T;
   seconds?: T;
   autoplay?: T;
+  video?: T;
   fullHeight?: T;
   hidden?: T;
   id?: T;
@@ -1300,6 +1319,7 @@ export interface ImageBandBlockSelect<T extends boolean = true> {
   heading?: T;
   body?: T;
   edit?: T;
+  video?: T;
   hidden?: T;
   id?: T;
   blockName?: T;
