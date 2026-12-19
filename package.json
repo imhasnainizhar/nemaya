@@ -20,7 +20,9 @@
     "migrate:create": "cross-env NODE_OPTIONS=--no-deprecation payload migrate:create",
     "migrate": "cross-env NODE_OPTIONS=--no-deprecation payload migrate",
     "vercel-build": "cross-env NODE_OPTIONS=--no-deprecation payload migrate && pnpm build",
-    "check": "pnpm typecheck && pnpm lint && pnpm test"
+    "check": "pnpm typecheck && pnpm lint && pnpm test",
+    "stock:apply": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/stock-media.ts apply",
+    "stock:rollback": "cross-env NODE_OPTIONS=--no-deprecation payload run scripts/stock-media.ts rollback"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.96.0",
