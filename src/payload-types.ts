@@ -155,6 +155,10 @@ export interface User {
   id: number;
   email: string;
   name?: string | null;
+  /**
+   * The animated profile picture the customer chose. Empty shows their initials.
+   */
+  avatar?: ('fox' | 'owl' | 'bear' | 'frog' | 'cat' | 'sun' | 'mountain' | 'leaf') | null;
   role: 'customer' | 'admin';
   wishlist?: (number | Product)[] | null;
   newsletter?: boolean | null;
@@ -874,6 +878,7 @@ export interface SubscribersSelect<T extends boolean = true> {
 export interface UsersSelect<T extends boolean = true> {
   email?: T;
   name?: T;
+  avatar?: T;
   role?: T;
   wishlist?: T;
   newsletter?: T;

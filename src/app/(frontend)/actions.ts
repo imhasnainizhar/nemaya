@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { z } from 'zod'
 
 import { normalizeEmail } from '@/auth/tokens'
+import { AVATAR_KEYS } from '@/lib/avatars'
 import { getViewer, payloadClient } from '@/lib/data'
 
 export type FormState = { status: 'idle' } | { status: 'ok'; message: string } | { status: 'error'; message: string }
@@ -37,11 +38,11 @@ export async function toggleWishlist(productId: number): Promise<{ saved: boolea
   return { saved }
 }
 
-const Profile = z.object({ name: z.string().trim().max(80), newsletter: z.boolean() })
+const Profile = z.object({ name: z.string().trim().max(80), newsletter: z.boolean(), avatar: z.enum(AVATAR_KEYS).nullable() })
 
-export async function updateProfile(input: { name: string; newsletter: boolean }): Promise<FormState> {
+export async function updateProfile(input: { name: string; newsletter: boolean; avatar: string | null }): Promise<FormState> {
   const parsed = Profile.safeParse(input)
-  if (!parsed.success) return { status: 'error', message: 'Names can be up to 80 characters.' }
+  if (!parsed.success) return { status: 'error', message: 'Check your name (up to 80 characters) and picture.' }
   const viewer = await getViewer()
   if (!viewer) return { status: 'error', message: 'Sign in again to save changes.' }
   const payload = await payloadClient()

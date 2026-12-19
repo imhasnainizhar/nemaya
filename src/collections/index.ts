@@ -3,6 +3,7 @@ import type { CollectionConfig } from 'payload'
 import { adminOnly, adminOrOwner, adminOrSelf, anyone, nobody, publishedOrAdmin, adminFieldOnly } from '@/access'
 import { emailCodeStrategy } from '@/auth/strategy'
 import { PAGE_BLOCKS } from '@/blocks/schema'
+import { AVATARS } from '@/lib/avatars'
 import { colourOptions, sizeOptions } from '@/lib/palette'
 
 const slugField = {
@@ -23,6 +24,12 @@ export const Users: CollectionConfig = {
   fields: [
     { name: 'email', type: 'email', required: true, unique: true, index: true },
     { name: 'name', type: 'text' },
+    {
+      name: 'avatar',
+      type: 'select',
+      options: AVATARS.map(({ key, label }) => ({ label, value: key })),
+      admin: { description: 'The animated profile picture the customer chose. Empty shows their initials.' },
+    },
     {
       name: 'role',
       type: 'select',
