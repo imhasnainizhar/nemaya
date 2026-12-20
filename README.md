@@ -1,3 +1,6 @@
+<img width="1919" height="1076" alt="Screenshot_2026-12-20_17-38-26" src="https://github.com/user-attachments/assets/18a2a857-2d6c-4f53-9890-6a3cbf427401" />
+
+
 # nemaya
 
 An organic streetwear storefront. Payload CMS 3 and Next.js 16 in one app, Postgres on Neon, media on Vercel Blob, sign-in emails through Resend.
@@ -8,6 +11,9 @@ An organic streetwear storefront. Payload CMS 3 and Next.js 16 in one app, Postg
 - **Sign in by email code only.** No passwords or social logins. A visitor enters an email, gets a six-digit code, and is signed in. Codes are stored as HMAC hashes, expire after 10 minutes, and lock after 5 wrong tries. Sessions are httpOnly cookies backed by the `sessions` collection.
 - **Build mode** (`/build`, admins only). Edit the page on the site itself: add, hide, reorder and remove sections; switch the hero between layout A (shoppable campaign) and B (collection slideshow); change site settings. Edits save as drafts as you type and go live only when you press Publish. The preview is the real storefront in draft mode.
 - **Sections:** 2 heroes, 8 content sections and 8 motion sections (shop by colour, expanding collections, category index, drop countdown, before and after, review ticker, card stack, big type). With site motion set to Calm, or for visitors who ask for reduced motion, every section holds still.
+
+<img width="1919" height="1077" alt="Screenshot_2026-12-20_17-39-12" src="https://github.com/user-attachments/assets/2412cffa-93b8-4333-bde1-9fa16c3b53cc" />
+
 
 ## Run it locally
 
